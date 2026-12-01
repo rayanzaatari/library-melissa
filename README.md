@@ -1,10 +1,28 @@
-﻿# library-melissa
-The four pillars of object-orientated programming:
+﻿# Library System
 
-Encapsulation: Keeping data (variables) and the methods that work with that data together inside a class while restricting direct access to the data. Hide the data and control how people access or modify it.
+A layered .NET 10.0 library management system built with Clean Architecture, Domain-Driven Design (DDD) principles, and Entity Framework Core with SQL Server.
 
-Inheritance: A class can reuse and extend another class. There's the parent class and child class. The child inherits traits from the parent and can have traits of it's own.
+## Purpose
+The Library System models core library domain operations—managing categories, authors, books, loans, and stock movements—while protecting business invariants inside the domain layer using `private set` properties, domain methods, and `DomainException` with `DomainErrorCodes`.
 
-Polymorphism: Allows the same method or interface to behave differently depending on the object using it.
+## Project Layers
+- **`src/LibrarySystem.Domain`**: Pure domain entities (`Category`, `Author`, `Book`, `Loan`, `StockMovement`), domain exceptions (`DomainException`, `DomainErrorCodes`), and business rules with no external framework dependencies.
+- **`src/LibrarySystem.Application`**: Application layer for use cases, service contracts, and orchestration.
+- **`src/LibrarySystem.Infrastructure`**: Persistence layer using EF Core (`LibraryDbContext`), per-entity `IEntityTypeConfiguration<T>` classes (max lengths, unique ISBN index, foreign keys, and copy check constraints), and EF Core migrations.
+- **`src/LibrarySystem.Web`**: ASP.NET Core web entry point (`Program.cs`, `appsettings.json`) registering `LibraryDbContext` and web endpoints/views.
+- **`tests/LibrarySystem.Tests`**: Automated unit and integration tests for the solution.
+- **`docs/`**: Architecture and database documentation, including the schema diagram (`docs/diagram-database.png`).
 
-Abstraction: Hiding unnecessary implementation details and showing only the essential features.
+## How to Run
+
+### Prerequisites
+- .NET 10 SDK
+- SQL Server (`localhost\SQLEXPRESS`) and SQL Server Management Studio (SSMS)
+- Visual Studio 2026 (optional, for IDE development)
+
+### Setup and Execution
+1. **Configure the connection string**: Verify `ConnectionStrings:DefaultConnection` in `src/LibrarySystem.Web/appsettings.json` points to `localhost\SQLEXPRESS` (`LibrarySystemDb`).
+2. **Restore and build**:
+   ```powershell
+   dotnet restore
+   dotnet build
