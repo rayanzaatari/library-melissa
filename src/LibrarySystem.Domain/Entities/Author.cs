@@ -1,0 +1,25 @@
+﻿using LibrarySystem.Domain.Exceptions;
+
+namespace LibrarySystem.Domain.Entities;
+
+public class Author
+{
+    public Guid Id { get; private set; }
+    public string Name { get; private set; } = string.Empty;
+
+    private Author() { }
+
+    public Author(string name)
+    {
+        Rename(name);
+        Id = Guid.NewGuid();
+    }
+
+    public void Rename(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new DomainException("Author name cannot be empty.", DomainErrorCodes.InvalidName);
+
+        Name = name.Trim();
+    }
+}
