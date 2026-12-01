@@ -1,0 +1,15 @@
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\bin\Debug\net10.0\OopPractice.exe
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\bin\Debug\net10.0\OopPractice.deps.json
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\bin\Debug\net10.0\OopPractice.runtimeconfig.json
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\bin\Debug\net10.0\OopPractice.dll
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\bin\Debug\net10.0\OopPractice.pdb
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.AssemblyInfoInputs.cache
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.AssemblyInfo.cs
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.csproj.CoreCompileInputs.cache
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.sourcelink.json
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.dll
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\refint\OopPractice.dll
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.pdb
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\OopPractice.genruntimeconfig.cache
+C:\Users\Melissa Aidibe\Projects\library-melissa\practice\OopPractice\obj\Debug\net10.0\ref\OopPractice.dll
