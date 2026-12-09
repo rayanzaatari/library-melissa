@@ -26,3 +26,14 @@ The Library System models core library domain operations—managing categories, 
    ```powershell
    dotnet restore
    dotnet build
+   ```
+3. **Apply database migrations**:
+   ```powershell
+   dotnet ef database update --project src/LibrarySystem.Infrastructure --startup-project src/LibrarySystem.Web
+   ```
+   Creates the `LibrarySystemDb` database and applies pending EF Core migrations (such as `InitialCreate`) to create the tables, keys, indexes, and constraints.
+4. **Run tests and start the web app**:
+   ```powershell
+   dotnet test
+   dotnet run --project src/LibrarySystem.Web
+   ```
