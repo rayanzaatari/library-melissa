@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Domain.Entities;
+using LibrarySystem.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,9 +12,9 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
         builder.ToTable("Loans");
         builder.HasKey(l => l.Id);
 
-        builder.Property(l => l.BorrowerName)
+        builder.Property(l => l.BorrowerId)
             .IsRequired()
-            .HasMaxLength(150);
+            .HasMaxLength(450);
 
         builder.Property(l => l.BorrowedAtUtc).IsRequired();
         builder.Property(l => l.DueAtUtc).IsRequired();
@@ -22,5 +23,10 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
             .WithMany()
             .HasForeignKey(l => l.BookId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne<ApplicationUser>()
+           .WithMany()
+           .HasForeignKey(l => l.BorrowerId)
+           .OnDelete(DeleteBehavior.Restrict);
     }
 }
