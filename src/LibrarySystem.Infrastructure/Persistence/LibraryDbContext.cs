@@ -1,9 +1,11 @@
 ﻿using LibrarySystem.Domain.Entities;
+using LibrarySystem.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibrarySystem.Infrastructure.Persistence;
 
-public class LibraryDbContext : DbContext
+public class LibraryDbContext : IdentityDbContext<ApplicationUser>
 {
     public LibraryDbContext(DbContextOptions<LibraryDbContext> options)
         : base(options)
