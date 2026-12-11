@@ -6,7 +6,7 @@ public class Loan
 {
     public Guid Id { get; private set; }
     public Guid BookId { get; private set; }
-    public string BorrowerName { get; private set; } = string.Empty;
+    public string BorrowerId { get; private set; } = string.Empty;
     public DateTime BorrowedAtUtc { get; private set; }
     public DateTime DueAtUtc { get; private set; }
     public DateTime? ReturnedAtUtc { get; private set; }
@@ -15,20 +15,20 @@ public class Loan
 
     private Loan() { }
 
-    public Loan(Guid bookId, string borrowerName, DateTime borrowedAtUtc, DateTime dueAtUtc)
+    public Loan(Guid bookId, string borrowerId, DateTime borrowedAtUtc, DateTime dueAtUtc)
     {
         if (bookId == Guid.Empty)
             throw new DomainException("Book id is required.", DomainErrorCodes.DomainError);
 
-        if (string.IsNullOrWhiteSpace(borrowerName))
-            throw new DomainException("Borrower name cannot be empty.", DomainErrorCodes.InvalidName);
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            throw new DomainException("Borrower id is required.", DomainErrorCodes.InvalidName);
 
         if (dueAtUtc <= borrowedAtUtc)
             throw new DomainException("Due date must be after borrow date.", DomainErrorCodes.DomainError);
 
         Id = Guid.NewGuid();
         BookId = bookId;
-        BorrowerName = borrowerName.Trim();
+        BorrowerId = borrowerId.Trim();
         BorrowedAtUtc = borrowedAtUtc;
         DueAtUtc = dueAtUtc;
     }
