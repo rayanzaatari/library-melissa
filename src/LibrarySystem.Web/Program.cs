@@ -20,7 +20,7 @@ builder.Services
 
 builder.Services.AddScoped<IdentitySeeder>();
 
-builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddLocalization();
 
 builder.Services.AddControllersWithViews()
     .AddViewLocalization()
