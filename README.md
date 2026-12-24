@@ -1,4 +1,4 @@
-﻿# Library System
+# Library System
 
 A layered .NET 10.0 library management system built with Clean Architecture, Domain-Driven Design (DDD) principles, and Entity Framework Core with SQL Server.
 
@@ -37,3 +37,12 @@ The Library System models core library domain operations—managing categories, 
    dotnet test
    dotnet run --project src/LibrarySystem.Web
    ```
+
+### Seeded Admin Credentials (User Secrets)
+Do **not** commit credentials to source control. Configure the initial admin account locally using .NET User Secrets:
+
+```powershell
+dotnet user-secrets init --project src/LibrarySystem.Web
+dotnet user-secrets set "SeedAdmin:Email" "admin@librarysystem.local" --project src/LibrarySystem.Web
+dotnet user-secrets set "SeedAdmin:Password" "<YourStrongPassword>" --project src/LibrarySystem.Web
+dotnet user-secrets set "SeedAdmin:FullName" "System Admin" --project src/LibrarySystem.Web
