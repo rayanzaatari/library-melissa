@@ -46,3 +46,4 @@ dotnet user-secrets init --project src/LibrarySystem.Web
 dotnet user-secrets set "SeedAdmin:Email" "admin@librarysystem.local" --project src/LibrarySystem.Web
 dotnet user-secrets set "SeedAdmin:Password" "<YourStrongPassword>" --project src/LibrarySystem.Web
 dotnet user-secrets set "SeedAdmin:FullName" "System Admin" --project src/LibrarySystem.Web
+```
