@@ -1,6 +1,9 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+﻿@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["Privacy"];
 }
-<h1>@ViewData["Title"]</h1>
+<h1>@Localizer["Privacy"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<p>@Localizer["PrivacyPolicy"]</p>

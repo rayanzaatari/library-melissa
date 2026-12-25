@@ -17,6 +17,15 @@
     <resheader name="version">2.0</resheader>
     <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
     <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
                 
     There are any number of "resheader" rows that contain simple 
     name/value pairs.
@@ -122,5 +131,95 @@
   </data>
   <data name="ToggleNavigation" xml:space="preserve">
     <value>Basculer la navigation</value>
+  </data>
+  <data name="Welcome to LibrarySystem" xml:space="preserve">
+    <value>Bienvenue sur LibrarySystem</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="ErrorOccurred" xml:space="preserve">
+    <value>Une erreur s'est produite lors du traitement de votre demande.</value>
+  </data>
+  <data name="RequestId" xml:space="preserve">
+    <value>ID de requête</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>S'inscrire</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Déconnexion</value>
+  </data>
+  <data name="InvalidLoginAttempt" xml:space="preserve">
+    <value>Tentative de connexion invalide.</value>
+  </data>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>Les mots de passe ne correspondent pas.</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Le mot de passe est obligatoire.</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Veuillez saisir une adresse e-mail valide.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>L'e-mail est obligatoire.</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Nom complet</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Se souvenir de moi</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>Vous n'avez pas l'autorisation d'accéder à cette page.</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="NeedAnAccount" xml:space="preserve">
+    <value>Besoin d'un compte ?</value>
+  </data>
+  <data name="HaveAnAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte ?</value>
+  </data>
+  <data name="ReturnToHome" xml:space="preserve">
+    <value>Retour à l’accueil</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Utilisez cette page pour détailler la politique de confidentialité de votre site.</value>
+  </data>
+  <data name="LearnAbout" xml:space="preserve">
+    <value>En savoir plus sur</value>
+  </data>
+  <data name="BuildWebApps" xml:space="preserve">
+    <value>création d’applications Web avec ASP.NET Core</value>
+  </data>
+  <data name="FullNameRequired" xml:space="preserve">
+    <value>Nom complet requis</value>
+  </data>
+  <data name="InvalidEmailOrPassword" xml:space="preserve">
+    <value>Adresse e-mail ou mot de passe incorrect.</value>
+  </data>
+  <data name="AccountInactive" xml:space="preserve">
+    <value>Ce compte est inactif.</value>
+  </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+    <value>Échec de l'inscription</value>
+  </data>
+  <data name="RoleAssignmentFailed" xml:space="preserve">
+    <value>Échec de l’attribution du rôle</value>
   </data>
 </root>

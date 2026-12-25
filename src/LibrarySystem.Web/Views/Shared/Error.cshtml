@@ -1,15 +1,18 @@
-﻿@model ErrorViewModel
+﻿@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@model ErrorViewModel
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = Localizer["Error"];
 }
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
+<h1 class="text-danger">@Localizer["Error"].</h1>
+<h2 class="text-danger">@Localizer["ErrorOccurred"]</h2>
 
 @if (Model.ShowRequestId)
 {
     <p>
-        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        <strong>@Localizer["RequestId"]</strong> <code>@Model.RequestId</code>
     </p>
 }
 
