@@ -1,3 +1,4 @@
+using LibrarySystem.Application;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
@@ -21,6 +22,8 @@ builder.Services
 builder.Services.AddScoped<IdentitySeeder>();
 
 builder.Services.AddLocalization();
+
+builder.Services.AddApplication();
 
 builder.Services.AddControllersWithViews()
     .AddViewLocalization()
@@ -47,7 +50,7 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    // The default HSTS value is 30 days
     app.UseHsts();
 }
 
