@@ -132,73 +132,94 @@
   <data name="ToggleNavigation" xml:space="preserve">
     <value>Toggle navigation</value>
   </data>
-  <data name="Catalog" xml:space="preserve">
-    <value>Catalog</value>
+  <data name="Welcome to LibrarySystem" xml:space="preserve">
+    <value>Welcome to LibrarySystem</value>
   </data>
-  <data name="Users" xml:space="preserve">
-    <value>Users</value>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
   </data>
-  <data name="Author" xml:space="preserve">
-    <value>Author</value>
+  <data name="ErrorOccurred" xml:space="preserve">
+    <value>An error occurred while processing your request</value>
   </data>
-  <data name="Categories" xml:space="preserve">
-    <value>Categories</value>
+  <data name="RequestId" xml:space="preserve">
+    <value>Request ID</value>
   </data>
-  <data name="Name" xml:space="preserve">
-    <value>Name</value>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
   </data>
-  <data name="Actions" xml:space="preserve">
-    <value>Actions</value>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
   </data>
-  <data name="Create" xml:space="preserve">
-    <value>Create</value>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
   </data>
-  <data name="Edit" xml:space="preserve">
-    <value>Edit</value>
+  <data name="InvalidLoginAttempt" xml:space="preserve">
+    <value>Invalid login attempt.</value>
   </data>
-  <data name="Delete" xml:space="preserve">
-    <value>Delete</value>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>Passwords do not match.</value>
   </data>
-  <data name="Save" xml:space="preserve">
-    <value>Save</value>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Password is required</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Please enter a valid email address</value>
   </data>
-  <data name="BackToList" xml:space="preserve">
-    <value>BackToList</value>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Email is required</value>
   </data>
-  <data name="ConfirmDelete" xml:space="preserve">
-    <value>ConfirmDelete</value>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
   </data>
-  <data name="AuthorCreated" xml:space="preserve">
-    <value>AuthorCreated</value>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Remember me</value>
   </data>
-  <data name="AuthorUpdated" xml:space="preserve">
-    <value>AuthorUpdated</value>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirm Password</value>
   </data>
-  <data name="AuthorDeleted" xml:space="preserve">
-    <value>AuthorDeleted</value>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
   </data>
-  <data name="AuthorHasBooks" xml:space="preserve">
-    <value>AuthorHasBooks</value>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
   </data>
-  <data name="CategoryCreated" xml:space="preserve">
-    <value>CategoryCreated</value>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>You do not have permission to access this page</value>
   </data>
-  <data name="CategoryUpdated" xml:space="preserve">
-    <value>CategoryUpdated</value>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Access Denied</value>
   </data>
-  <data name="CategoryDeleted" xml:space="preserve">
-    <value>CategoryDeleted</value>
+  <data name="NeedAnAccount" xml:space="preserve">
+    <value>Need an account?</value>
   </data>
-  <data name="CategoryHasBooks" xml:space="preserve">
-    <value>CategoryHasBooks</value>
+  <data name="HaveAnAccount" xml:space="preserve">
+    <value>Already have an account?</value>
   </data>
-  <data name="NameRequired" xml:space="preserve">
-    <value>NameRequired</value>
+  <data name="ReturnToHome" xml:space="preserve">
+    <value>Return to Home</value>
   </data>
-  <data name="NameMaxLength" xml:space="preserve">
-    <value>NameMaxLength</value>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Use this page to detail your site's privacy policy.</value>
+  </data>
+  <data name="LearnAbout" xml:space="preserve">
+    <value>Learn about</value>
+  </data>
+  <data name="BuildWebApps" xml:space="preserve">
+    <value>building Web apps with ASP.NET Core</value>
+  </data>
+  <data name="FullNameRequired" xml:space="preserve">
+    <value>Full name required</value>
+  </data>
+  <data name="InvalidEmailOrPassword" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="AccountInactive" xml:space="preserve">
+    <value>This account is inactive.</value>
+  </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+    <value>Registration Failed</value>
+  </data>
+  <data name="RoleAssignmentFailed" xml:space="preserve">
+    <value>Role Assignment Failed</value>
   </data>
 </root>

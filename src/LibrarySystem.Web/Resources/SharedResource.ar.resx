@@ -132,73 +132,94 @@
   <data name="ToggleNavigation" xml:space="preserve">
     <value>تبديل التنقل</value>
   </data>
-  <data name="Catalog" xml:space="preserve">
-    <value>فهرس</value>
+  <data name="Welcome to LibrarySystem" xml:space="preserve">
+    <value>مرحباً بك في نظام المكتبة</value>
   </data>
-  <data name="Users" xml:space="preserve">
-    <value>المستخدمون</value>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
   </data>
-  <data name="Author" xml:space="preserve">
-    <value>المؤلفون</value>
+  <data name="ErrorOccurred" xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك</value>
   </data>
-  <data name="Categories" xml:space="preserve">
-    <value>التصنيفات</value>
+  <data name="RequestId" xml:space="preserve">
+    <value>معرّف الطلب</value>
   </data>
-  <data name="Name" xml:space="preserve">
-    <value>الاسم</value>
+  <data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
   </data>
-  <data name="Actions" xml:space="preserve">
-    <value>الإجراءات</value>
+  <data name="Register" xml:space="preserve">
+    <value>إنشاء حساب</value>
   </data>
-  <data name="Create" xml:space="preserve">
-    <value>إضافة</value>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
   </data>
-  <data name="Edit" xml:space="preserve">
-    <value>تعديل</value>
+  <data name="InvalidLoginAttempt" xml:space="preserve">
+    <value>محاولة تسجيل دخول غير صالحة</value>
   </data>
-  <data name="Delete" xml:space="preserve">
-    <value>حذف</value>
+  <data name="PasswordsDoNotMatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين</value>
   </data>
-  <data name="Save" xml:space="preserve">
-    <value>حفظ</value>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>كلمة المرور مطلوبة</value>
   </data>
-  <data name="Cancel" xml:space="preserve">
-    <value>إلغاء</value>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>يرجى إدخال بريد إلكتروني صحيح</value>
   </data>
-  <data name="BackToList" xml:space="preserve">
-    <value>العودة إلى القائمة</value>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>البريد الإلكتروني مطلوب</value>
   </data>
-  <data name="ConfirmDelete" xml:space="preserve">
-    <value>هل أنت متأكد من أنك تريد حذف هذا العنصر؟</value>
+  <data name="FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
   </data>
-  <data name="AuthorCreated" xml:space="preserve">
-    <value>تم إضافة المؤلف بنجاح</value>
+  <data name="RememberMe" xml:space="preserve">
+    <value>تذكرني</value>
   </data>
-  <data name="AuthorUpdated" xml:space="preserve">
-    <value>تم تحديث المؤلف بنجاح</value>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
   </data>
-  <data name="AuthorDeleted" xml:space="preserve">
-    <value>تم حذف المؤلف بنجاح</value>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
   </data>
-  <data name="AuthorHasBooks" xml:space="preserve">
-    <value>لا يمكن حذف المؤلف لأنه مرتبط بكتب</value>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
   </data>
-  <data name="CategoryCreated" xml:space="preserve">
-    <value>تم إضافة التصنيف بنجاح</value>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>ليس لديك صلاحية للوصول إلى هذه الصفحة</value>
   </data>
-  <data name="CategoryUpdated" xml:space="preserve">
-    <value>تم تحديث التصنيف بنجاح</value>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>تم رفض الوصول</value>
   </data>
-  <data name="CategoryDeleted" xml:space="preserve">
-    <value>تم حذف التصنيف بنجاح</value>
+  <data name="NeedAnAccount" xml:space="preserve">
+    <value>ليس لديك حساب؟</value>
   </data>
-  <data name="CategoryHasBooks" xml:space="preserve">
-    <value>لا يمكن حذف التصنيف لأنه مرتبط بكتب</value>
+  <data name="HaveAnAccount" xml:space="preserve">
+    <value>هل لديك حساب بالفعل؟</value>
   </data>
-  <data name="NameRequired" xml:space="preserve">
-    <value>الاسم مطلوب</value>
+  <data name="ReturnToHome" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
   </data>
-  <data name="NameMaxLength" xml:space="preserve">
-    <value>تجاوز الاسم الحد الأقصى للطول المسموح به</value>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>استخدم هذه الصفحة لتوضيح سياسة الخصوصية الخاصة بموقعك.</value>
+  </data>
+  <data name="LearnAbout" xml:space="preserve">
+    <value>تعرَّف على</value>
+  </data>
+  <data name="BuildWebApps" xml:space="preserve">
+    <value>بناء تطبيقات الويب باستخدام ASP.NET Core</value>
+  </data>
+  <data name="FullNameRequired" xml:space="preserve">
+    <value>الاسم الكامل مطلوب</value>
+  </data>
+  <data name="InvalidEmailOrPassword" xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="AccountInactive" xml:space="preserve">
+    <value>هذا الحساب غير نشط.</value>
+  </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+    <value>فشل التسجيل</value>
+  </data>
+  <data name="RoleAssignmentFailed" xml:space="preserve">
+    <value>فشل تعيين الدور</value>
   </data>
 </root>
