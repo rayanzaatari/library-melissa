@@ -222,4 +222,16 @@
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>Échec de l’attribution du rôle</value>
   </data>
+  <data name="LoanNoCopies" xml:space="preserve">
+    <value>Aucun exemplaire disponible pour prêt.</value>
+  </data>
+  <data name="LoanMaxActiveReached" xml:space="preserve">
+    <value>L’emprunteur a déjà atteint le maximum de 3 prêts en cours.</value>
+  </data>
+  <data name="LoanDuplicateBook" xml:space="preserve">
+    <value>L'emprunteur a déjà un prêt en cours pour ce livre.</value>
+  </data>
+  <data name="LoanIssuedSuccess" xml:space="preserve">
+    <value>Prêt accordé avec succès.</value>
+  </data>
 </root>

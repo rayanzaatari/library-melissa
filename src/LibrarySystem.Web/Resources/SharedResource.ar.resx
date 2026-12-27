@@ -222,4 +222,16 @@
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>فشل تعيين الدور</value>
   </data>
+  <data name="LoanNoCopies" xml:space="preserve">
+    <value>لا توجد نسخ متاحة للإصدار.</value>
+  </data>
+  <data name="LoanMaxActiveReached" xml:space="preserve">
+    <value>لدى المقترض بالفعل الحد الأقصى المسموح به، وهو 3 قروض قائمة.</value>
+  </data>
+  <data name="LoanDuplicateBook" xml:space="preserve">
+    <value>لدى المستعير بالفعل قرضٌ سارٍ لهذا الكتاب.</value>
+  </data>
+  <data name="LoanIssuedSuccess" xml:space="preserve">
+    <value>تم إصدار القرض بنجاح.</value>
+  </data>
 </root>

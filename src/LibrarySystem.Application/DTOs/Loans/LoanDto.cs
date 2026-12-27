@@ -1,0 +1,14 @@
+﻿namespace LibrarySystem.Application.DTOs.Loans;
+
+public sealed record IssueLoanDto(
+    Guid BookId,
+    string BorrowerId,
+    int LoanDays = 14);
+
+public sealed record LoanDto(
+    Guid Id,
+    Guid BookId,
+    string BorrowerId,
+    DateTime BorrowedAtUtc,
+    DateTime DueAtUtc,
+    string Status);

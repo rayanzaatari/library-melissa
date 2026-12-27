@@ -1,0 +1,50 @@
+@using LibrarySystem.Application.DTOs.Loans
+@model IssueLoanDto
+
+@{
+    ViewData["Title"] = "Issue Loan";
+    var borrowers = ViewBag.Borrowers as SelectList ?? Enumerable.Empty<SelectListItem>();
+    var books = ViewBag.Books as SelectList ?? Enumerable.Empty<SelectListItem>();
+}
+
+<h1 class="h3 mb-3">Issue Loan</h1>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+<form asp-action="Create" method="post" class="row g-3" style="max-width: 600px;">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-12">
+        <label asp-for="BorrowerId" class="form-label">Borrower</label>
+        <select asp-for="BorrowerId" asp-items="borrowers" class="form-select">
+            <option value="">Select a borrower...</option>
+        </select>
+        <span asp-validation-for="BorrowerId" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="BookId" class="form-label">Book</label>
+        <select asp-for="BookId" asp-items="books" class="form-select">
+            <option value="">Select a book...</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="LoanDays" class="form-label">Loan Days</label>
+        <input asp-for="LoanDays" type="number" class="form-control" min="1" max="90" />
+        <span asp-validation-for="LoanDays" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Issue Loan</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

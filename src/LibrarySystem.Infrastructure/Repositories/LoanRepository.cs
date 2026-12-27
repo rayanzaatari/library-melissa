@@ -1,0 +1,28 @@
+﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Domain.Entities;
+using LibrarySystem.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace LibrarySystem.Infrastructure.Repositories;
+
+public sealed class LoanRepository : ILoanRepository
+{
+    private readonly LibraryDbContext _dbContext;
+
+    public LoanRepository(LibraryDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+
+    public Task<int> CountActiveByBorrowerAsync(string borrowerId, CancellationToken cancellationToken = default) =>
+        _dbContext.Loans.CountAsync(l => l.BorrowerId == borrowerId && l.ReturnedAtUtc == null, cancellationToken);
+
+    public Task<bool> HasActiveLoanForBookAsync(string borrowerId, Guid bookId, CancellationToken cancellationToken = default) =>
+        _dbContext.Loans.AnyAsync(l => l.BorrowerId == borrowerId && l.BookId == bookId && l.ReturnedAtUtc == null, cancellationToken);
+
+    public async Task AddAsync(Loan loan, CancellationToken cancellationToken = default)
+    {
+        await _dbContext.Loans.AddAsync(loan, cancellationToken);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
+}
