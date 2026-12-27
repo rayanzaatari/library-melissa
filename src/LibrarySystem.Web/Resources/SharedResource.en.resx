@@ -234,4 +234,10 @@
   <data name="LoanIssuedSuccess" xml:space="preserve">
     <value>Loan issued successfully.</value>
   </data>
+  <data name="LoanAlreadyReturned" xml:space="preserve">
+    <value>This loan has already been returned.</value>
+  </data>
+  <data name="LoanReturnedSuccess" xml:space="preserve">
+    <value>Book returned and stock restored.</value>
+  </data>
 </root>

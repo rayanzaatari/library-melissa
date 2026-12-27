@@ -12,3 +12,12 @@ public sealed record LoanDto(
     DateTime BorrowedAtUtc,
     DateTime DueAtUtc,
     string Status);
+
+public sealed record OverdueLoanDto(
+    Guid LoanId,
+    Guid BookId,
+    string BookTitle,
+    string BorrowerId,
+    DateTime BorrowedAtUtc,
+    DateTime DueAtUtc,
+    int DaysOverdue);

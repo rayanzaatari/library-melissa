@@ -234,4 +234,10 @@
   <data name="LoanIssuedSuccess" xml:space="preserve">
     <value>Prêt accordé avec succès.</value>
   </data>
+  <data name="LoanAlreadyReturned" xml:space="preserve">
+    <value>Ce prêt a déjà été remboursé.</value>
+  </data>
+  <data name="LoanReturnedSuccess" xml:space="preserve">
+    <value>Livre retourné et stock rétabli.</value>
+  </data>
 </root>

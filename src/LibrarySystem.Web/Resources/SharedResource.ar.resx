@@ -234,4 +234,10 @@
   <data name="LoanIssuedSuccess" xml:space="preserve">
     <value>تم إصدار القرض بنجاح.</value>
   </data>
+  <data name="LoanAlreadyReturned" xml:space="preserve">
+    <value>لقد تم سداد هذا القرض بالفعل.</value>
+  </data>
+  <data name="LoanReturnedSuccess" xml:space="preserve">
+    <value>تم إرجاع الكتاب وإعادته إلى المخزون.</value>
+  </data>
 </root>

@@ -25,4 +25,19 @@ public sealed class LoanRepository : ILoanRepository
         await _dbContext.Loans.AddAsync(loan, cancellationToken);
         await _dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public Task<Loan?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+    _dbContext.Loans.FirstOrDefaultAsync(l => l.Id == id, cancellationToken);
+
+    public async Task<IReadOnlyList<Loan>> GetOverdueAsync(DateTime asOfUtc, CancellationToken cancellationToken = default) =>
+        await _dbContext.Loans
+            .Where(l => l.ReturnedAtUtc == null && l.DueAtUtc < asOfUtc)
+            .OrderBy(l => l.DueAtUtc)
+            .ToListAsync(cancellationToken);
+
+    public async Task UpdateAsync(Loan loan, CancellationToken cancellationToken = default)
+    {
+        _dbContext.Loans.Update(loan);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+    }
 }
