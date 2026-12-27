@@ -1,0 +1,55 @@
+@using LibrarySystem.Application.DTOs.Books
+@model UpdateBookDto
+
+@{
+    ViewData["Title"] = "Edit Book";
+    var isbn = ViewBag.Isbn as string;
+    var totalCopies = ViewBag.TotalCopies as int?;
+    var availableCopies = ViewBag.AvailableCopies as int?;
+}
+
+<h1 class="h3 mb-3">Edit Book</h1>
+
+@if (!string.IsNullOrWhiteSpace(isbn) || totalCopies.HasValue)
+{
+    <div class="card mb-3">
+        <div class="card-body py-2">
+            @if (!string.IsNullOrWhiteSpace(isbn))
+            {
+                <span class="me-3"><strong>ISBN:</strong> @isbn</span>
+            }
+            @if (totalCopies.HasValue && availableCopies.HasValue)
+            {
+                <span><strong>Copies:</strong> @availableCopies / @totalCopies available</span>
+            }
+        </div>
+    </div>
+}
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Title" class="form-label">Title</label>
+        <input asp-for="Title" class="form-control" required />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="AdditionalCopies" class="form-label">Add Copies</label>
+        <input asp-for="AdditionalCopies" type="number" min="0" class="form-control" />
+        <div class="form-text">Enter 0 to rename only, or a positive number to increase stock.</div>
+        <span asp-validation-for="AdditionalCopies" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
