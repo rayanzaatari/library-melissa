@@ -1,0 +1,108 @@
+@using LibrarySystem.Web.ViewModels
+@model IReadOnlyList<UserListItemViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+    var availableRoles = ViewBag.AvailableRoles as IReadOnlyList<string> ?? Array.Empty<string>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">User Management</h1>
+    <a asp-action="CreateLibrarian" class="btn btn-primary">Create Librarian</a>
+</div>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th class="text-end">Change Role</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                var currentRole = user.Roles.FirstOrDefault() ?? string.Empty;
+                <tr>
+                    <td>
+                        @user.FullName
+                        @if (user.IsCurrentUser)
+                        {
+                            <span class="badge bg-info text-dark ms-1">You</span>
+                        }
+                    </td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.Roles.Count == 0)
+                        {
+                            <span class="text-muted">None</span>
+                        }
+                        else
+                        {
+                            @string.Join(", ", user.Roles)
+                        }
+                    </td>
+                    <td>
+                        @if (user.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Deactivated</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <form asp-action="ChangeRole" method="post" class="d-inline-flex gap-2 justify-content-end">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="UserId" value="@user.Id" />
+                            <select name="NewRole" class="form-select form-select-sm w-auto" @(user.IsCurrentUser ? "disabled" : null)>
+                                @foreach (var role in availableRoles)
+                                {
+                                    <option value="@role" selected="@(string.Equals(role, currentRole, StringComparison.OrdinalIgnoreCase))">
+                                        @role
+                                    </option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary" @(user.IsCurrentUser ? "disabled" : null)>
+                                Update
+                            </button>
+                        </form>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        @if (user.IsActive && !user.IsCurrentUser)
+                        {
+                            <form asp-action="Deactivate" asp-route-id="@user.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Deactivate @user.Email? They will no longer be able to sign in.');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Deactivate</button>
+                            </form>
+                        }
+                        else if (user.IsCurrentUser)
+                        {
+                            <span class="text-muted small">Protected</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">Inactive</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
