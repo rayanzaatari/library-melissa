@@ -222,4 +222,16 @@
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>Role Assignment Failed</value>
   </data>
+  <data name="LoanNoCopies" xml:space="preserve">
+    <value>No copies available to issue.</value>
+  </data>
+  <data name="LoanMaxActiveReached" xml:space="preserve">
+    <value>Borrower already has the maximum of 3 active loans.</value>
+  </data>
+  <data name="LoanDuplicateBook" xml:space="preserve">
+    <value>Borrower already has an active loan for this book.</value>
+  </data>
+  <data name="LoanIssuedSuccess" xml:space="preserve">
+    <value>Loan issued successfully.</value>
+  </data>
 </root>
