@@ -94,4 +94,36 @@ public sealed class LoanService
 
         return results;
     }
+
+    public async Task<IReadOnlyList<BorrowerLoanDto>> GetMyLoansAsync(
+    string borrowerId,
+    CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            return Array.Empty<BorrowerLoanDto>();
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var loans = await _loanRepository.GetByBorrowerAsync(borrowerId, cancellationToken);
+
+        var results = new List<BorrowerLoanDto>(loans.Count);
+        foreach (var loan in loans)
+        {
+            var book = await _bookRepository.GetByIdAsync(loan.BookId, cancellationToken);
+            var title = book?.Title ?? loan.BookId.ToString();
+            var isReturned = loan.IsReturned;
+            var isOverdue = !isReturned && loan.DueAtUtc < now;
+
+            results.Add(new BorrowerLoanDto(
+                loan.Id,
+                loan.BookId,
+                title,
+                loan.BorrowedAtUtc,
+                loan.DueAtUtc,
+                loan.ReturnedAtUtc,
+                isReturned,
+                isOverdue));
+        }
+
+        return results;
+    }
 }

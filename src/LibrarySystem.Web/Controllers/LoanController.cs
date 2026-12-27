@@ -128,4 +128,16 @@ public class LoansController : Controller
         ViewBag.Borrowers = new SelectList(borrowers, "Id", "Label");
         ViewBag.Books = new SelectList(books, "Id", "Title");
     }
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> MyLoans(CancellationToken cancellationToken)
+    {
+        var userId = _userManager.GetUserId(User);
+        if (string.IsNullOrWhiteSpace(userId))
+            return Challenge();
+
+        var loans = await _loanService.GetMyLoansAsync(userId, cancellationToken);
+        return View(loans);
+    }
 }

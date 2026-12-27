@@ -1,0 +1,79 @@
+@using LibrarySystem.Application.DTOs.Loans
+@model IReadOnlyList<BorrowerLoanDto>
+
+@{
+    ViewData["Title"] = "My Loans";
+    var activeLoans = Model.Where(l => !l.IsReturned).ToList();
+    var pastLoans = Model.Where(l => l.IsReturned).ToList();
+}
+
+<h1 class="h3 mb-3">My Loans</h1>
+
+<h2 class="h5 mt-4">Current Loans</h2>
+@if (activeLoans.Count == 0)
+{
+    <div class="alert alert-info">No active loans.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Borrowed (UTC)</th>
+                <th>Due (UTC)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in activeLoans)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (loan.IsOverdue)
+                        {
+                            <span class="badge bg-danger">Overdue</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">Active</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h5 mt-4">Past Loans</h2>
+@if (pastLoans.Count == 0)
+{
+    <div class="alert alert-secondary">No past loans.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Borrowed (UTC)</th>
+                <th>Due (UTC)</th>
+                <th>Returned (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in pastLoans)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.ReturnedAtUtc?.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

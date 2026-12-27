@@ -9,4 +9,5 @@ public interface ILoanRepository
     Task<Loan?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Loan>> GetOverdueAsync(DateTime asOfUtc, CancellationToken cancellationToken = default);
     Task UpdateAsync(Loan loan, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Loan>> GetByBorrowerAsync(string borrowerId, CancellationToken cancellationToken = default);
 }
