@@ -10,15 +10,19 @@ public sealed class BookService : IBookService
     private readonly IBookRepository _bookRepository;
     private readonly IAuthorRepository _authorRepository;
     private readonly ICategoryRepository _categoryRepository;
+    private readonly IStockMovementRepository _stockMovementRepository;
 
     public BookService(
         IBookRepository bookRepository,
         IAuthorRepository authorRepository,
-        ICategoryRepository categoryRepository)
+        ICategoryRepository categoryRepository, 
+        IStockMovementRepository stockMovementRepository)
     {
         _bookRepository = bookRepository;
         _authorRepository = authorRepository;
         _categoryRepository = categoryRepository;
+        _stockMovementRepository = stockMovementRepository;
+
     }
 
     public async Task<IReadOnlyList<BookListItemDto>> SearchAsync(
@@ -104,5 +108,43 @@ public sealed class BookService : IBookService
             throw new DomainException("Additional copies cannot be negative.", DomainErrorCodes.InvalidQuantity);
 
         await _bookRepository.UpdateAsync(book, cancellationToken);
+    }
+
+    public async Task AdjustStockAsync(AdjustStockDto dto, CancellationToken cancellationToken = default)
+    {
+        var book = await _bookRepository.GetByIdAsync(dto.BookId, cancellationToken)
+            ?? throw new KeyNotFoundException("Book not found.");
+
+        var isAdd = string.Equals(dto.ActionType, "Add", StringComparison.OrdinalIgnoreCase);
+        StockMovementType movementType;
+        string formattedReason;
+
+        if (isAdd)
+        {
+            book.AddCopies(dto.Quantity);
+            movementType = StockMovementType.Added;
+            formattedReason = $"Added: {dto.Reason.Trim()}";
+        }
+        else
+        {
+            movementType = string.Equals(dto.ActionType, "Lost", StringComparison.OrdinalIgnoreCase)
+                ? StockMovementType.Lost
+                : StockMovementType.Damaged;
+
+            book.RemoveCopies(dto.Quantity, movementType, dto.Reason);
+            formattedReason = $"{movementType}: {dto.Reason.Trim()}";
+        }
+
+        var movement = new StockMovement(book.Id, movementType, dto.Quantity, formattedReason);
+        await _stockMovementRepository.AddAsync(movement, cancellationToken);
+        await _bookRepository.UpdateAsync(book, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<StockMovementDto>> GetStockHistoryAsync(Guid bookId, CancellationToken cancellationToken = default)
+    {
+        var movements = await _stockMovementRepository.GetByBookIdAsync(bookId, cancellationToken);
+        return movements
+            .Select(m => new StockMovementDto(m.Id, m.BookId, m.QuantityDelta, m.Reason, m.CreatedAtUtc))
+            .ToList();
     }
 }
