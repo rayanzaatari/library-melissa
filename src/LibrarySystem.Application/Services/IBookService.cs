@@ -14,4 +14,7 @@ public interface IBookService
     Task<Guid> CreateAsync(CreateBookDto dto, CancellationToken cancellationToken = default);
 
     Task UpdateAsync(UpdateBookDto dto, CancellationToken cancellationToken = default);
+
+    Task AdjustStockAsync(AdjustStockDto dto, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<StockMovementDto>> GetStockHistoryAsync(Guid bookId, CancellationToken cancellationToken = default);
 }

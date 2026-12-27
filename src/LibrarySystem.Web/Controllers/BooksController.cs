@@ -46,6 +46,7 @@ public sealed class BooksController : Controller
         if (book is null)
             return NotFound();
 
+        ViewBag.StockHistory = await _bookService.GetStockHistoryAsync(id, cancellationToken);
         return View(book);
     }
 
@@ -128,6 +129,43 @@ public sealed class BooksController : Controller
         }
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AdjustStock(
+    AdjustStockDto model,
+    CancellationToken cancellationToken)
+    {
+        if (model.BookId == Guid.Empty)
+            return BadRequest();
+
+        if (model.Quantity <= 0)
+        {
+            TempData["ErrorMessage"] = "Quantity must be greater than zero.";
+            return RedirectToAction(nameof(Details), new { id = model.BookId });
+        }
+
+        if (string.IsNullOrWhiteSpace(model.Reason))
+        {
+            TempData["ErrorMessage"] = "A reason is required for stock adjustments.";
+            return RedirectToAction(nameof(Details), new { id = model.BookId });
+        }
+
+        try
+        {
+            await _bookService.AdjustStockAsync(model, cancellationToken);
+            TempData["StatusMessage"] = "Stock updated and movement recorded.";
+        }
+        catch (DomainException ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Details), new { id = model.BookId });
+    }
     private async Task PopulateLookupsAsync(CancellationToken cancellationToken)
     {
         var authors = await _authorService.GetAllAsync(cancellationToken);

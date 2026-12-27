@@ -63,4 +63,26 @@ public class Book
         TotalCopies += quantity;
         AvailableCopies += quantity;
     }
+
+    public int OnLoanCopies => TotalCopies - AvailableCopies;
+
+    public void RemoveCopies(int quantity, StockMovementType type, string reason)
+    {
+        if (quantity <= 0)
+            throw new DomainException("Removed copy count must be positive.", DomainErrorCodes.InvalidQuantity);
+
+        if (type == StockMovementType.Added)
+            throw new DomainException("Use AddCopies when adding stock.", DomainErrorCodes.DomainError);
+
+        if (string.IsNullOrWhiteSpace(reason))
+            throw new DomainException("A reason is required to remove copies.", DomainErrorCodes.DomainError);
+
+        if (TotalCopies - quantity < OnLoanCopies)
+            throw new DomainException(
+                $"Cannot remove {quantity} copies. {OnLoanCopies} copy/copies are currently on loan.",
+                DomainErrorCodes.InvalidQuantity);
+
+        TotalCopies -= quantity;
+        AvailableCopies -= quantity;
+    }
 }
