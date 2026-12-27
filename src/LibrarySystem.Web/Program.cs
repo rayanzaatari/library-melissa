@@ -1,13 +1,12 @@
+using LibrarySystem.Infrastructure;
 using LibrarySystem.Application;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<LibraryDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -23,11 +22,13 @@ builder.Services.AddScoped<IdentitySeeder>();
 
 builder.Services.AddLocalization();
 
-builder.Services.AddApplication();
-
 builder.Services.AddControllersWithViews()
     .AddViewLocalization()
     .AddDataAnnotationsLocalization();
+
+builder.Services
+    .AddApplication()
+    .AddInfrastructure(builder.Configuration);
 
 var supportedCultures = new[] { "en", "ar", "fr" };
 
@@ -50,7 +51,7 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days
+    // The default HSTS value is 30 days.
     app.UseHsts();
 }
 

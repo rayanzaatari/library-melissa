@@ -1,7 +1,10 @@
-﻿@{
-    ViewData["Title"] = "Access Denied";
+﻿@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["Access Denied"];
 }
 
-<h2>Access Denied</h2>
-<p>You do not have permission to access this resource.</p>
-<p><a asp-controller="Home" asp-action="Index">Return to Home</a></p>
+<h2>@Localizer["AccessDeniedTitle"]</h2>
+<p>@Localizer["AccessDeniedMessage"]</p>
+<p><a asp-controller="Home" asp-action="Index">@Localizer["ReturnToHome"]</a></p>

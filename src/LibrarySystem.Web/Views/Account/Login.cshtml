@@ -1,9 +1,12 @@
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @model LibrarySystem.Web.Models.Account.LoginViewModel
 @{
-    ViewData["Title"] = "Log in";
+    ViewData["Title"] = Localizer["Login"];
 }
 
-<h2>Log in</h2>
+<h2>@Localizer["Login"]</h2>
 
 <form asp-action="Login" method="post">
     <input type="hidden" asp-for="ReturnUrl" />
@@ -28,11 +31,11 @@
         </label>
     </div>
 
-    <button type="submit">Log in</button>
+    <button type="submit">@Localizer["Login"]</button>
 </form>
 
 <p>
-    Need an account? <a asp-action="Register">Register as a borrower</a>
+    @Localizer["NeedAnAccount"] <a asp-action="Register">@Localizer["Register"]</a>
 </p>
 
 @section Scripts {

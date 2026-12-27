@@ -4,23 +4,23 @@ namespace LibrarySystem.Web.Models.Account;
 
 public class RegisterViewModel
 {
-    [Required]
-    [Display(Name = "Full Name")]
-    [StringLength(120)]
+    [Required(ErrorMessage = "FullNameRequired")]
+    [Display(Name = "FullName")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required]
-    [EmailAddress]
+    [Required(ErrorMessage = "EmailRequired")]
+    [EmailAddress(ErrorMessage = "EmailInvalid")]
+    [Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
-    [Required]
+    [Required(ErrorMessage = "PasswordRequired")]
     [DataType(DataType.Password)]
-    [StringLength(100, MinimumLength = 8)]
+    [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
-    [Required]
+    [Required(ErrorMessage = "PasswordRequired")]
     [DataType(DataType.Password)]
-    [Display(Name = "Confirm Password")]
-    [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
+    [Compare(nameof(Password), ErrorMessage = "PasswordsDoNotMatch")]
+    [Display(Name = "ConfirmPassword")]
     public string ConfirmPassword { get; set; } = string.Empty;
 }

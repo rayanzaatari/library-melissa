@@ -1,0 +1,108 @@
+﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.DTOs.Books;
+using LibrarySystem.Domain.Entities;
+using LibrarySystem.Domain.Exceptions;
+
+namespace LibrarySystem.Application.Services;
+
+public sealed class BookService : IBookService
+{
+    private readonly IBookRepository _bookRepository;
+    private readonly IAuthorRepository _authorRepository;
+    private readonly ICategoryRepository _categoryRepository;
+
+    public BookService(
+        IBookRepository bookRepository,
+        IAuthorRepository authorRepository,
+        ICategoryRepository categoryRepository)
+    {
+        _bookRepository = bookRepository;
+        _authorRepository = authorRepository;
+        _categoryRepository = categoryRepository;
+    }
+
+    public async Task<IReadOnlyList<BookListItemDto>> SearchAsync(
+        string? search,
+        Guid? categoryId,
+        CancellationToken cancellationToken = default)
+    {
+        var books = await _bookRepository.SearchAsync(search, categoryId, cancellationToken);
+        var authors = (await _authorRepository.GetAllAsync(cancellationToken))
+            .ToDictionary(a => a.Id, a => a.Name);
+        var categories = (await _categoryRepository.GetAllAsync(cancellationToken))
+            .ToDictionary(c => c.Id, c => c.Name);
+
+        return books
+            .Select(b => new BookListItemDto(
+                b.Id,
+                b.Title,
+                b.Isbn,
+                b.AuthorId,
+                authors.GetValueOrDefault(b.AuthorId, string.Empty),
+                b.CategoryId,
+                categories.GetValueOrDefault(b.CategoryId, string.Empty),
+                b.TotalCopies,
+                b.AvailableCopies))
+            .ToList();
+    }
+
+    public async Task<BookDetailsDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        var book = await _bookRepository.GetByIdAsync(id, cancellationToken);
+        if (book is null)
+            return null;
+
+        var author = await _authorRepository.GetByIdAsync(book.AuthorId, cancellationToken);
+        var category = await _categoryRepository.GetByIdAsync(book.CategoryId, cancellationToken);
+
+        return new BookDetailsDto(
+            book.Id,
+            book.Title,
+            book.Isbn,
+            book.AuthorId,
+            author?.Name ?? string.Empty,
+            book.CategoryId,
+            category?.Name ?? string.Empty,
+            book.TotalCopies,
+            book.AvailableCopies);
+    }
+
+    public async Task<Guid> CreateAsync(CreateBookDto dto, CancellationToken cancellationToken = default)
+    {
+        var normalizedIsbn = dto.Isbn.Trim();
+        if (string.IsNullOrWhiteSpace(normalizedIsbn))
+            throw new DomainException("ISBN cannot be empty.", DomainErrorCodes.DomainError);
+
+        if (dto.InitialCopies < 0)
+            throw new DomainException("Initial copies cannot be negative.", DomainErrorCodes.InvalidQuantity);
+
+        if (await _bookRepository.ExistsByIsbnAsync(normalizedIsbn, cancellationToken: cancellationToken))
+            throw new DomainException($"A book with ISBN '{normalizedIsbn}' already exists.", DomainErrorCodes.DomainError);
+
+        var author = await _authorRepository.GetByIdAsync(dto.AuthorId, cancellationToken)
+            ?? throw new KeyNotFoundException($"Author '{dto.AuthorId}' was not found.");
+
+        var category = await _categoryRepository.GetByIdAsync(dto.CategoryId, cancellationToken)
+            ?? throw new KeyNotFoundException($"Category '{dto.CategoryId}' was not found.");
+
+        var book = new Book(dto.Title, normalizedIsbn, author.Id, category.Id, dto.InitialCopies);
+        await _bookRepository.AddAsync(book, cancellationToken);
+
+        return book.Id;
+    }
+
+    public async Task UpdateAsync(UpdateBookDto dto, CancellationToken cancellationToken = default)
+    {
+        var book = await _bookRepository.GetByIdAsync(dto.Id, cancellationToken)
+            ?? throw new KeyNotFoundException($"Book '{dto.Id}' was not found.");
+
+        book.Rename(dto.Title);
+
+        if (dto.AdditionalCopies > 0)
+            book.AddCopies(dto.AdditionalCopies);
+        else if (dto.AdditionalCopies < 0)
+            throw new DomainException("Additional copies cannot be negative.", DomainErrorCodes.InvalidQuantity);
+
+        await _bookRepository.UpdateAsync(book, cancellationToken);
+    }
+}

@@ -1,9 +1,11 @@
 ﻿using LibrarySystem.Application.Constants;
 using LibrarySystem.Infrastructure.Identity;
+using LibrarySystem.Web.Models.Account;
+using LibrarySystem.Web.Resources;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using LibrarySystem.Web.Models.Account;
+using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
@@ -11,13 +13,16 @@ public class AccountController : Controller
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public AccountController(
         UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager)
-    {
+        SignInManager<ApplicationUser> signInManager, 
+        IStringLocalizer<SharedResource> localizer)
+    { 
         _userManager = userManager;
         _signInManager = signInManager;
+        _localizer = localizer;
     }
 
     [HttpGet]
@@ -50,7 +55,7 @@ public class AccountController : Controller
         {
             foreach (var error in createResult.Errors)
             {
-                ModelState.AddModelError(string.Empty, error.Description);
+                ModelState.AddModelError(string.Empty, _localizer["RegistrationFailed"].Value);
             }
             return View(model);
         }
@@ -61,7 +66,7 @@ public class AccountController : Controller
         {
             foreach (var error in roleResult.Errors)
             {
-                ModelState.AddModelError(string.Empty, error.Description);
+                ModelState.AddModelError(string.Empty, _localizer["RoleAssignmentFailed"].Value);
             }
             return View(model);
         }
@@ -90,13 +95,13 @@ public class AccountController : Controller
         var user = await _userManager.FindByEmailAsync(model.Email.Trim());
         if (user is null)
         {
-            ModelState.AddModelError(string.Empty, "Invalid email or password.");
+            ModelState.AddModelError(string.Empty, _localizer["InvalidEmailOrPassword"].Value);
             return View(model);
         }
 
         if (!user.IsActive)
         {
-            ModelState.AddModelError(string.Empty, "This account is inactive.");
+            ModelState.AddModelError(string.Empty, _localizer["AccountInactive"].Value);
             return View(model);
         }
 
@@ -116,13 +121,13 @@ public class AccountController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        ModelState.AddModelError(string.Empty, "Invalid email or password.");
+        ModelState.AddModelError(string.Empty, _localizer["InvalidEmailOrPassword"].Value);
         return View(model);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Logout() //logout code hon ma fi seperate file
+    public async Task<IActionResult> Logout() //logout code hon, ma fi seperate file
     {
         await _signInManager.SignOutAsync(); //this code redirects to home/index bas user ya3moul logout
         return RedirectToAction("Index", "Home");

@@ -1,0 +1,17 @@
+﻿using LibrarySystem.Application.DTOs.Books;
+
+namespace LibrarySystem.Application.Services;
+
+public interface IBookService
+{
+    Task<IReadOnlyList<BookListItemDto>> SearchAsync(
+        string? search,
+        Guid? categoryId,
+        CancellationToken cancellationToken = default);
+
+    Task<BookDetailsDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task<Guid> CreateAsync(CreateBookDto dto, CancellationToken cancellationToken = default);
+
+    Task UpdateAsync(UpdateBookDto dto, CancellationToken cancellationToken = default);
+}
