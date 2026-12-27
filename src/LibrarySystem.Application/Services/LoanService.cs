@@ -3,19 +3,22 @@ using LibrarySystem.Application.DTOs.Loans;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Domain.Exceptions;
 
-namespace LibrarySystem.Application.Services;
-
 public sealed class LoanService
 {
     private const int MaxActiveLoans = 3;
 
     private readonly IBookRepository _bookRepository;
     private readonly ILoanRepository _loanRepository;
+    private readonly TimeProvider _timeProvider;
 
-    public LoanService(IBookRepository bookRepository, ILoanRepository loanRepository)
+    public LoanService(
+        IBookRepository bookRepository,
+        ILoanRepository loanRepository,
+        TimeProvider timeProvider)
     {
         _bookRepository = bookRepository;
         _loanRepository = loanRepository;
+        _timeProvider = timeProvider;
     }
 
     public async Task<LoanDto> IssueAsync(IssueLoanDto dto, CancellationToken cancellationToken = default)
@@ -36,13 +39,59 @@ public sealed class LoanService
 
         book.Checkout();
 
-        var now = DateTime.UtcNow;
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
         var loan = new Loan(book.Id, dto.BorrowerId, now, now.AddDays(dto.LoanDays));
 
         await _loanRepository.AddAsync(loan, cancellationToken);
         await _bookRepository.UpdateAsync(book, cancellationToken);
 
-        return new LoanDto(loan.Id,loan.BookId,loan.BorrowerId,loan.BorrowedAtUtc,loan.DueAtUtc,loan.IsReturned ? "Returned" : "Active");
+        return new LoanDto(
+            loan.Id,
+            loan.BookId,
+            loan.BorrowerId,
+            loan.BorrowedAtUtc,
+            loan.DueAtUtc,
+            loan.IsReturned ? "Returned" : "Active");
+    }
 
+    public async Task ReturnAsync(Guid loanId, CancellationToken cancellationToken = default)
+    {
+        var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken)
+            ?? throw new KeyNotFoundException("Loan not found.");
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        loan.MarkReturned(now); // throws LoanAlreadyReturned if already returned
+
+        var book = await _bookRepository.GetByIdAsync(loan.BookId, cancellationToken)
+            ?? throw new KeyNotFoundException("Book not found.");
+
+        book.ReturnCopy();
+
+        await _loanRepository.UpdateAsync(loan, cancellationToken);
+        await _bookRepository.UpdateAsync(book, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<OverdueLoanDto>> GetOverdueAsync(CancellationToken cancellationToken = default)
+    {
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var overdueLoans = await _loanRepository.GetOverdueAsync(now, cancellationToken);
+
+        var results = new List<OverdueLoanDto>(overdueLoans.Count);
+        foreach (var loan in overdueLoans)
+        {
+            var book = await _bookRepository.GetByIdAsync(loan.BookId, cancellationToken);
+            var title = book?.Title ?? loan.BookId.ToString();
+            var daysOverdue = Math.Max(1, (int)(now.Date - loan.DueAtUtc.Date).TotalDays);
+            results.Add(new OverdueLoanDto(
+                loan.Id,
+                loan.BookId,
+                title,
+                loan.BorrowerId,
+                loan.BorrowedAtUtc,
+                loan.DueAtUtc,
+                daysOverdue));
+        }
+
+        return results;
     }
 }

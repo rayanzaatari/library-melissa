@@ -39,6 +39,8 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.AddSupportedUICultures(supportedCultures);
 });
 
+builder.Services.AddSingleton(TimeProvider.System);
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

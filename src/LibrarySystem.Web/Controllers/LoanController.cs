@@ -18,7 +18,7 @@ public class LoansController : Controller
     private readonly LoanService _loanService;
     private readonly IBookService _bookService;
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly IStringLocalizer<SharedResource> _localizer; // adjust if your localizer type differs
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public LoansController(
         LoanService loanService,
@@ -63,9 +63,7 @@ public class LoansController : Controller
         }
         catch (DomainException ex)
         {
-            var localized = _localizer[ex.Message];
-            var message = localized.ResourceNotFound ? ex.Message : localized.Value;
-            ModelState.AddModelError(string.Empty, message);
+            ModelState.AddModelError(string.Empty, LocalizeError(ex.Message));
         }
         catch (KeyNotFoundException)
         {
@@ -76,12 +74,53 @@ public class LoansController : Controller
         return View(model);
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Overdue(CancellationToken cancellationToken)
+    {
+        var loans = await _loanService.GetOverdueAsync(cancellationToken);
+        return View(loans);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Return(Guid loanId, CancellationToken cancellationToken)
+    {
+        if (loanId == Guid.Empty)
+            return BadRequest();
+
+        try
+        {
+            await _loanService.ReturnAsync(loanId, cancellationToken);
+            TempData["StatusMessage"] = _localizer["LoanReturnedSuccess"].Value;
+        }
+        catch (DomainException ex)
+        {
+            TempData["ErrorMessage"] = LocalizeError(ex.Message);
+        }
+        catch (KeyNotFoundException)
+        {
+            TempData["ErrorMessage"] = _localizer["LoanNotFound"].Value;
+        }
+
+        return RedirectToAction(nameof(Overdue));
+    }
+
+    private string LocalizeError(string key)
+    {
+        var localized = _localizer[key];
+        return localized.ResourceNotFound ? key : localized.Value;
+    }
+
     private async Task PopulateDropdownsAsync(CancellationToken cancellationToken)
     {
         var borrowers = await _userManager.Users
             .Where(u => u.IsActive)
             .OrderBy(u => u.FullName)
-            .Select(u => new { u.Id, Label = string.IsNullOrWhiteSpace(u.FullName) ? u.Email! : $"{u.FullName} ({u.Email})" })
+            .Select(u => new
+            {
+                u.Id,
+                Label = string.IsNullOrWhiteSpace(u.FullName) ? u.Email! : $"{u.FullName} ({u.Email})"
+            })
             .ToListAsync(cancellationToken);
 
         var books = await _bookService.SearchAsync(null, null, cancellationToken);
