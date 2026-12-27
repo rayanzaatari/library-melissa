@@ -21,3 +21,13 @@ public sealed record OverdueLoanDto(
     DateTime BorrowedAtUtc,
     DateTime DueAtUtc,
     int DaysOverdue);
+
+public sealed record BorrowerLoanDto(
+    Guid LoanId,
+    Guid BookId,
+    string BookTitle,
+    DateTime BorrowedAtUtc,
+    DateTime DueAtUtc,
+    DateTime? ReturnedAtUtc,
+    bool IsReturned,
+    bool IsOverdue);

@@ -79,6 +79,12 @@
                                 <a class="nav-link" asp-controller="Loans" asp-action="Create">Loans</a>
                             </li>
                         }
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Loans" asp-action="MyLoans">My Loans</a>
+                            </li>
+                        }
                     </ul>
                     <form asp-controller="Culture" asp-action="SetLanguage" method="post" class="d-flex align-items-center ms-auto">
                         @Html.AntiForgeryToken()

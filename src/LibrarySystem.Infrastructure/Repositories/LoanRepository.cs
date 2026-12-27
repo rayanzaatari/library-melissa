@@ -40,4 +40,10 @@ public sealed class LoanRepository : ILoanRepository
         _dbContext.Loans.Update(loan);
         await _dbContext.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<IReadOnlyList<Loan>> GetByBorrowerAsync(string borrowerId, CancellationToken cancellationToken = default) =>
+    await _dbContext.Loans
+        .Where(l => l.BorrowerId == borrowerId)
+        .OrderByDescending(l => l.BorrowedAtUtc)
+        .ToListAsync(cancellationToken);
 }
