@@ -1,0 +1,27 @@
+@using System.Diagnostics
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@{
+    ViewData["Title"] = Localizer["NotFound"];
+    var traceId = ViewData["TraceId"] as string
+        ?? Activity.Current?.Id
+        ?? Context.TraceIdentifier;
+}
+
+<div class="py-4">
+    <h1 class="display-6 text-warning">404</h1>
+    <h2 class="h4">@Localizer["NotFound"]</h2>
+    <p class="text-muted">@Localizer["PageNotFoundMessage"]</p>
+
+    @if (!string.IsNullOrEmpty(traceId))
+    {
+        <p class="small text-muted">
+            <strong>@Localizer["RequestId"]</strong> <code>@traceId</code>
+        </p>
+    }
+
+    <a asp-controller="Books" asp-action="Index" class="btn btn-primary mt-2">
+        Back to Catalogue
+    </a>
+</div>

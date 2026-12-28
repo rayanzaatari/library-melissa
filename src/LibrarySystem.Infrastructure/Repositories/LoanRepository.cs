@@ -1,17 +1,21 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
 using LibrarySystem.Domain.Entities;
+using LibrarySystem.Domain.Exceptions;
 using LibrarySystem.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace LibrarySystem.Infrastructure.Repositories;
 
 public sealed class LoanRepository : ILoanRepository
 {
     private readonly LibraryDbContext _dbContext;
+    private readonly ILogger<LoanRepository> _logger;
 
-    public LoanRepository(LibraryDbContext dbContext)
+    public LoanRepository(LibraryDbContext dbContext, ILogger<LoanRepository> logger)
     {
         _dbContext = dbContext;
+        _logger = logger;
     }
 
     public Task<int> CountActiveByBorrowerAsync(string borrowerId, CancellationToken cancellationToken = default) =>
@@ -22,8 +26,23 @@ public sealed class LoanRepository : ILoanRepository
 
     public async Task AddAsync(Loan loan, CancellationToken cancellationToken = default)
     {
-        await _dbContext.Loans.AddAsync(loan, cancellationToken);
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await _dbContext.Loans.AddAsync(loan, cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            _logger.LogWarning(
+                ex,
+                "Concurrency conflict while saving Loan {LoanId} for Book {BookId} and Borrower {BorrowerId}.",
+                loan.Id,
+                loan.BookId,
+                loan.BorrowerId);
+
+            throw new DomainException("LoanConcurrencyConflict", DomainErrorCodes.LoanNoCopies);
+        }
+
     }
 
     public Task<Loan?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
