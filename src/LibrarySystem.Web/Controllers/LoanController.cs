@@ -12,7 +12,7 @@ using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
-[Authorize(Roles = "Admin,Librarian")]
+[Authorize(Roles = "Admin,Librarian,Borrower")] //who can authorize loans
 public class LoansController : Controller
 {
     private readonly LoanService _loanService;

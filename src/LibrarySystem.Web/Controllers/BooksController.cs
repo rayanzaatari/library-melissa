@@ -4,6 +4,7 @@ using LibrarySystem.Application.Services;
 using LibrarySystem.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibrarySystem.Web.Controllers;
 
@@ -51,6 +52,7 @@ public sealed class BooksController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
     {
         await PopulateLookupsAsync(cancellationToken);
@@ -59,6 +61,7 @@ public sealed class BooksController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> Create(CreateBookDto model, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid)
@@ -88,6 +91,7 @@ public sealed class BooksController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> Edit(Guid id, CancellationToken cancellationToken)
     {
         var book = await _bookService.GetByIdAsync(id, cancellationToken);
@@ -100,6 +104,7 @@ public sealed class BooksController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> Edit(Guid id, UpdateBookDto model, CancellationToken cancellationToken)
     {
         if (id != model.Id)
@@ -131,6 +136,7 @@ public sealed class BooksController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> AdjustStock(
     AdjustStockDto model,
     CancellationToken cancellationToken)
