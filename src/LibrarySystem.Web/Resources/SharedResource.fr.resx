@@ -222,4 +222,31 @@
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>Échec de l’attribution du rôle</value>
   </data>
+  <data name="LoanNoCopies" xml:space="preserve">
+    <value>Aucun exemplaire disponible pour prêt.</value>
+  </data>
+  <data name="LoanMaxActiveReached" xml:space="preserve">
+    <value>L’emprunteur a déjà atteint le maximum de 3 prêts en cours.</value>
+  </data>
+  <data name="LoanDuplicateBook" xml:space="preserve">
+    <value>L'emprunteur a déjà un prêt en cours pour ce livre.</value>
+  </data>
+  <data name="LoanIssuedSuccess" xml:space="preserve">
+    <value>Prêt accordé avec succès.</value>
+  </data>
+  <data name="LoanAlreadyReturned" xml:space="preserve">
+    <value>Ce prêt a déjà été remboursé.</value>
+  </data>
+  <data name="LoanReturnedSuccess" xml:space="preserve">
+    <value>Livre retourné et stock rétabli.</value>
+  </data>
+  <data name="LoanConcurrencyConflict" xml:space="preserve">
+    <value>Un autre bibliothécaire vient de mettre à jour le stock de ce livre. Veuillez actualiser la page et réessayer.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Non trouvé</value>
+  </data>
+  <data name="PageNotFoundMessage" xml:space="preserve">
+    <value>Cette page n'existe pas.</value>
+  </data>
 </root>

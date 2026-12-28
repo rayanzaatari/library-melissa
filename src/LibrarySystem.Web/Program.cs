@@ -1,12 +1,12 @@
+using LibrarySystem.Infrastructure;
+using LibrarySystem.Application;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<LibraryDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -26,6 +26,10 @@ builder.Services.AddControllersWithViews()
     .AddViewLocalization()
     .AddDataAnnotationsLocalization();
 
+builder.Services
+    .AddApplication()
+    .AddInfrastructure(builder.Configuration);
+
 var supportedCultures = new[] { "en", "ar", "fr" };
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
@@ -34,6 +38,8 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.AddSupportedCultures(supportedCultures);
     options.AddSupportedUICultures(supportedCultures);
 });
+
+builder.Services.AddSingleton(TimeProvider.System);
 
 var app = builder.Build();
 
@@ -50,6 +56,18 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days.
     app.UseHsts();
 }
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseExceptionHandler("/Error");
+    app.UseHsts();
+}
+
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
 app.UseHttpsRedirection();
 app.UseRouting();

@@ -222,4 +222,31 @@
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>فشل تعيين الدور</value>
   </data>
+  <data name="LoanNoCopies" xml:space="preserve">
+    <value>لا توجد نسخ متاحة للإصدار.</value>
+  </data>
+  <data name="LoanMaxActiveReached" xml:space="preserve">
+    <value>لدى المقترض بالفعل الحد الأقصى المسموح به، وهو 3 قروض قائمة.</value>
+  </data>
+  <data name="LoanDuplicateBook" xml:space="preserve">
+    <value>لدى المستعير بالفعل قرضٌ سارٍ لهذا الكتاب.</value>
+  </data>
+  <data name="LoanIssuedSuccess" xml:space="preserve">
+    <value>تم إصدار القرض بنجاح.</value>
+  </data>
+  <data name="LoanAlreadyReturned" xml:space="preserve">
+    <value>لقد تم سداد هذا القرض بالفعل.</value>
+  </data>
+  <data name="LoanReturnedSuccess" xml:space="preserve">
+    <value>تم إرجاع الكتاب وإعادته إلى المخزون.</value>
+  </data>
+  <data name="LoanConcurrencyConflict" xml:space="preserve">
+    <value>قام أمين مكتبة آخر بتحديث توفر هذا الكتاب للتو. يرجى تحديث الصفحة والمحاولة مجددًا.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>غير موجود</value>
+  </data>
+  <data name="PageNotFoundMessage" xml:space="preserve">
+    <value>هذه الصفحة غير موجودة.</value>
+  </data>
 </root>

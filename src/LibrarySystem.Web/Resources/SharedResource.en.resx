@@ -222,4 +222,31 @@
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>Role Assignment Failed</value>
   </data>
+  <data name="LoanNoCopies" xml:space="preserve">
+    <value>No copies available to issue.</value>
+  </data>
+  <data name="LoanMaxActiveReached" xml:space="preserve">
+    <value>Borrower already has the maximum of 3 active loans.</value>
+  </data>
+  <data name="LoanDuplicateBook" xml:space="preserve">
+    <value>Borrower already has an active loan for this book.</value>
+  </data>
+  <data name="LoanIssuedSuccess" xml:space="preserve">
+    <value>Loan issued successfully.</value>
+  </data>
+  <data name="LoanAlreadyReturned" xml:space="preserve">
+    <value>This loan has already been returned.</value>
+  </data>
+  <data name="LoanReturnedSuccess" xml:space="preserve">
+    <value>Book returned and stock restored.</value>
+  </data>
+  <data name="LoanConcurrencyConflict" xml:space="preserve">
+    <value>Another librarian just updated this book's stock. Please refresh and try again.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Not Found</value>
+  </data>
+  <data name="PageNotFoundMessage" xml:space="preserve">
+    <value>This page doesn't exist.</value>
+  </data>
 </root>

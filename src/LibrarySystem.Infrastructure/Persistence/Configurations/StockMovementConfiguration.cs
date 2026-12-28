@@ -12,7 +12,7 @@ public class StockMovementConfiguration : IEntityTypeConfiguration<StockMovement
         builder.HasKey(s => s.Id);
 
         builder.Property(s => s.QuantityDelta).IsRequired();
-        builder.Property(s => s.OccurredAtUtc).IsRequired();
+        builder.Property(s => s.CreatedAtUtc).IsRequired();
 
         builder.Property(s => s.Reason)
             .IsRequired()
