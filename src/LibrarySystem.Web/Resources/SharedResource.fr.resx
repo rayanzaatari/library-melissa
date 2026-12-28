@@ -240,4 +240,13 @@
   <data name="LoanReturnedSuccess" xml:space="preserve">
     <value>Livre retourné et stock rétabli.</value>
   </data>
+  <data name="LoanConcurrencyConflict" xml:space="preserve">
+    <value>Un autre bibliothécaire vient de mettre à jour le stock de ce livre. Veuillez actualiser la page et réessayer.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Non trouvé</value>
+  </data>
+  <data name="PageNotFoundMessage" xml:space="preserve">
+    <value>Cette page n'existe pas.</value>
+  </data>
 </root>

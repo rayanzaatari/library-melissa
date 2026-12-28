@@ -240,4 +240,13 @@
   <data name="LoanReturnedSuccess" xml:space="preserve">
     <value>تم إرجاع الكتاب وإعادته إلى المخزون.</value>
   </data>
+  <data name="LoanConcurrencyConflict" xml:space="preserve">
+    <value>قام أمين مكتبة آخر بتحديث توفر هذا الكتاب للتو. يرجى تحديث الصفحة والمحاولة مجددًا.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>غير موجود</value>
+  </data>
+  <data name="PageNotFoundMessage" xml:space="preserve">
+    <value>هذه الصفحة غير موجودة.</value>
+  </data>
 </root>

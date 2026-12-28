@@ -11,6 +11,7 @@ public class Book
     public Guid CategoryId { get; private set; }
     public int TotalCopies { get; private set; }
     public int AvailableCopies { get; private set; }
+    public byte[] RowVersion { get; private set; } = Array.Empty<byte>();
 
     private Book() { }
 
