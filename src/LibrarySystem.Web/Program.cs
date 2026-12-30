@@ -1,10 +1,9 @@
-using LibrarySystem.Infrastructure;
 using LibrarySystem.Application;
+using LibrarySystem.Infrastructure;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
+using LibrarySystem.Web.Resources;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,8 +25,8 @@ builder.Services.AddControllersWithViews()
     .AddViewLocalization()
     .AddDataAnnotationsLocalization(options =>
     {
-        options.DataAnnotationLocalizerProvider = (type, factory) =>
-            factory.Create(typeof(LibrarySystem.Web.Resources.SharedResource));
+        options.DataAnnotationLocalizerProvider = (_, factory) =>
+            factory.Create(typeof(SharedResource));
     });
 
 builder.Services
@@ -54,13 +53,6 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days.
-    app.UseHsts();
-}
-
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
@@ -87,6 +79,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

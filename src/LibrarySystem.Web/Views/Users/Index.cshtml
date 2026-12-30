@@ -1,4 +1,5 @@
-@using LibrarySystem.Web.ViewModels
+@using System.Text.Json
+@using LibrarySystem.Web.ViewsModels
 @using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
 @inject IStringLocalizer<SharedResource> Localizer
@@ -24,88 +25,96 @@
     <div class="alert alert-danger" role="alert">@errorMessage</div>
 }
 
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Full Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th class="text-end">Change Role</th>
-                <th class="text-end">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var user in Model)
-            {
-                var currentRole = user.Roles.FirstOrDefault() ?? string.Empty;
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info" role="alert">@Localizer["NoUsersFound"]</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
                 <tr>
-                    <td>
-                        @user.FullName
-                        @if (user.IsCurrentUser)
-                        {
-                            <span class="badge bg-info text-dark ms-1">You</span>
-                        }
-                    </td>
-                    <td>@user.Email</td>
-                    <td>
-                        @if (user.Roles.Count == 0)
-                        {
-                            <span class="text-muted">None</span>
-                        }
-                        else
-                        {
-                            @string.Join(", ", user.Roles)
-                        }
-                    </td>
-                    <td>
-                        @if (user.IsActive)
-                        {
-                            <span class="badge bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Deactivated</span>
-                        }
-                    </td>
-                    <td class="text-end">
-                        <form asp-action="ChangeRole" method="post" class="d-inline-flex gap-2 justify-content-end">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="UserId" value="@user.Id" />
-                            <select name="NewRole" class="form-select form-select-sm w-auto" @(user.IsCurrentUser ? "disabled" : null)>
-                                @foreach (var role in availableRoles)
-                                {
-                                    <option value="@role" selected="@(string.Equals(role, currentRole, StringComparison.OrdinalIgnoreCase))">
-                                        @role
-                                    </option>
-                                }
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-outline-primary" @(user.IsCurrentUser ? "disabled" : null)>
-                                Update
-                            </button>
-                        </form>
-                    </td>
-                    <td class="text-end text-nowrap">
-                        @if (user.IsActive && !user.IsCurrentUser)
-                        {
-                            <form asp-action="Deactivate" asp-route-id="@user.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm('Deactivate @user.Email? They will no longer be able to sign in.');">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Deactivate</button>
-                            </form>
-                        }
-                        else if (user.IsCurrentUser)
-                        {
-                            <span class="text-muted small">Protected</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted small">Inactive</span>
-                        }
-                    </td>
+                    <th>@Localizer["FullName"]</th>
+                    <th>@Localizer["Email"]</th>
+                    <th>@Localizer["Role"]</th>
+                    <th>@Localizer["Status"]</th>
+                    <th class="text-end">@Localizer["ChangeRole"]</th>
+                    <th class="text-end">@Localizer["Actions"]</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    var currentRole = user.Roles.FirstOrDefault() ?? string.Empty;
+                    var confirmMessage = string.Format(Localizer["ConfirmDeactivateUser"].Value, user.Email);
+                    <tr>
+                        <td>
+                            @user.FullName
+                            @if (user.IsCurrentUser)
+                            {
+                                <span class="badge bg-info text-dark ms-1">@Localizer["You"]</span>
+                            }
+                        </td>
+                        <td>@user.Email</td>
+                        <td>
+                            @if (user.Roles.Count == 0)
+                            {
+                                <span class="text-muted">@Localizer["None"]</span>
+                            }
+                            else
+                            {
+                                @string.Join(", ", user.Roles.Select(r => Localizer[r].Value))
+                            }
+                        </td>
+                        <td>
+                            @if (user.IsActive)
+                            {
+                                <span class="badge bg-success">@Localizer["Active"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@Localizer["Deactivated"]</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <form asp-action="ChangeRole" method="post" class="d-inline-flex gap-2 justify-content-end">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="UserId" value="@user.Id" />
+                                <select name="NewRole" class="form-select form-select-sm w-auto" @(user.IsCurrentUser ? "disabled" : null)>
+                                    @foreach (var role in availableRoles)
+                                    {
+                                        <option value="@role" selected="@(string.Equals(role, currentRole, StringComparison.OrdinalIgnoreCase))">
+                                            @Localizer[role]
+                                        </option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary" @(user.IsCurrentUser ? "disabled" : null)>
+                                    @Localizer["Update"]
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            @if (user.IsActive && !user.IsCurrentUser)
+                            {
+                                <form asp-action="Deactivate" asp-route-id="@user.Id" method="post" class="d-inline"
+                                      onsubmit="@($"return confirm({JsonSerializer.Serialize(confirmMessage)});")">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">@Localizer["Deactivate"]</button>
+                                </form>
+                            }
+                            else if (user.IsCurrentUser)
+                            {
+                                <span class="text-muted small">@Localizer["Protected"]</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">@Localizer["Inactive"]</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

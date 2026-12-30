@@ -99,7 +99,7 @@ public sealed class CategoriesController(
             return RedirectToAction(nameof(Index));
         }
 
-        TempData["Success"] = localizer["AategoryDeleted"].Value;
+        TempData["Success"] = localizer["CategoryDeleted"].Value;
         return RedirectToAction(nameof(Index));
     }
 }

@@ -28,17 +28,16 @@ public sealed class BookRepository : IBookRepository
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var term = search.Trim().ToLower();
-            var matchingAuthorIds = await _dbContext.Authors
-                .AsNoTracking()
-                .Where(a => a.Name.ToLower().Contains(term))
-                .Select(a => a.Id)
-                .ToListAsync(cancellationToken);
+            var term = search.Trim()
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+            var pattern = $"%{term}%";
 
             query = query.Where(b =>
-                b.Title.ToLower().Contains(term) ||
-                b.Isbn.ToLower().Contains(term) ||
-                matchingAuthorIds.Contains(b.AuthorId));
+                EF.Functions.Like(b.Title, pattern) ||
+                EF.Functions.Like(b.Isbn, pattern) ||
+                _dbContext.Authors.Any(a => a.Id == b.AuthorId && EF.Functions.Like(a.Name, pattern)));
         }
 
         return await query

@@ -1,3 +1,4 @@
+@using System.Text.Json
 @using LibrarySystem.Application.DTOs.Books
 @using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
@@ -6,6 +7,8 @@
 
 @{
     ViewData["Title"] = Model.Title;
+    var fieldRequiredJs = JsonSerializer.Serialize(Localizer["FieldRequired"].Value);
+    var quantityMinJs = JsonSerializer.Serialize(Localizer["QuantityMinOne"].Value);
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -18,7 +21,7 @@
 
 @if (TempData["StatusMessage"] is string statusMessage)
 {
-    <div class="alert alert-success" role="alert">@statusMessage</div>
+    <div class="alert alert-success" role="alert">@Localizer[statusMessage]</div>
 }
 
 <dl class="row">
@@ -45,7 +48,7 @@
 
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-    <div class="alert alert-danger mt-3" role="alert">@errorMessage</div>
+    <div class="alert alert-danger mt-3" role="alert">@Localizer[errorMessage]</div>
 }
 
 <div class="card mt-4">
@@ -74,7 +77,11 @@
 
             <div class="col-md-3">
                 <label class="form-label">@Localizer["Action"]</label>
-                <select name="ActionType" class="form-select" required>
+                <select name="ActionType"
+                        class="form-select"
+                        required
+                        oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                        oninput="this.setCustomValidity('')">
                     <option value="Add">@Localizer["AddCopies"]</option>
                     <option value="Damaged">@Localizer["RemoveDamaged"]</option>
                     <option value="Lost">@Localizer["RemoveLost"]</option>
@@ -83,12 +90,25 @@
 
             <div class="col-md-2">
                 <label class="form-label">@Localizer["Quantity"]</label>
-                <input type="number" name="Quantity" class="form-control" min="1" value="1" required />
+                <input type="number"
+                       name="Quantity"
+                       class="form-control"
+                       min="1"
+                       value="1"
+                       required
+                       oninvalid="@($"this.setCustomValidity(this.validity.rangeUnderflow ? {quantityMinJs} : {fieldRequiredJs})")"
+                       oninput="this.setCustomValidity('')" />
             </div>
 
             <div class="col-md-5">
                 <label class="form-label">@Localizer["Reason"]</label>
-                <input type="text" name="Reason" class="form-control" placeholder="@Localizer["StockReasonPlaceholder"]" required />
+                <input type="text"
+                       name="Reason"
+                       class="form-control"
+                       placeholder="@Localizer["StockReasonPlaceholder"]"
+                       required
+                       oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                       oninput="this.setCustomValidity('')" />
             </div>
 
             <div class="col-md-2 d-grid">

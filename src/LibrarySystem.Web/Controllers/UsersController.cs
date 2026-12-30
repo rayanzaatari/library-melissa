@@ -1,9 +1,11 @@
 ﻿using LibrarySystem.Infrastructure.Identity;
-using LibrarySystem.Web.ViewModels;
+using LibrarySystem.Web.Resources;
+using LibrarySystem.Web.ViewsModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
@@ -15,13 +17,16 @@ public sealed class UsersController : Controller
 
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public UsersController(
         UserManager<ApplicationUser> userManager,
-        RoleManager<IdentityRole> roleManager)
+        RoleManager<IdentityRole> roleManager,
+        IStringLocalizer<SharedResource> localizer)
     {
         _userManager = userManager;
         _roleManager = roleManager;
+        _localizer = localizer;
     }
 
     [HttpGet]
@@ -90,7 +95,7 @@ public sealed class UsersController : Controller
             await _roleManager.CreateAsync(new IdentityRole(LibrarianRole));
 
         await _userManager.AddToRoleAsync(user, LibrarianRole);
-        TempData["StatusMessage"] = $"Librarian '{user.Email}' created successfully.";
+        TempData["StatusMessage"] = _localizer["LibrarianCreated", user.Email ?? string.Empty].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -100,7 +105,7 @@ public sealed class UsersController : Controller
     {
         if (string.IsNullOrWhiteSpace(model.UserId) || string.IsNullOrWhiteSpace(model.NewRole))
         {
-            TempData["ErrorMessage"] = "Invalid user or role.";
+            TempData["ErrorMessage"] = _localizer["InvalidUserOrRole"].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -110,7 +115,7 @@ public sealed class UsersController : Controller
 
         if (!await _roleManager.RoleExistsAsync(model.NewRole))
         {
-            TempData["ErrorMessage"] = $"Role '{model.NewRole}' does not exist.";
+            TempData["ErrorMessage"] = _localizer["RoleDoesNotExist", model.NewRole].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -119,7 +124,7 @@ public sealed class UsersController : Controller
             await _userManager.IsInRoleAsync(user, AdminRole) &&
             !string.Equals(model.NewRole, AdminRole, StringComparison.OrdinalIgnoreCase))
         {
-            TempData["ErrorMessage"] = "You cannot demote your own Admin account.";
+            TempData["ErrorMessage"] = _localizer["CannotDemoteSelf"].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -130,7 +135,7 @@ public sealed class UsersController : Controller
         await _userManager.AddToRoleAsync(user, model.NewRole);
         await _userManager.UpdateSecurityStampAsync(user);
 
-        TempData["StatusMessage"] = $"Updated role for '{user.Email}' to '{model.NewRole}'.";
+        TempData["StatusMessage"] = _localizer["RoleUpdated", user.Email ?? string.Empty, model.NewRole].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -144,7 +149,7 @@ public sealed class UsersController : Controller
 
         if (user.Id == _userManager.GetUserId(User))
         {
-            TempData["ErrorMessage"] = "You cannot deactivate your own account.";
+            TempData["ErrorMessage"] = _localizer["CannotDeactivateSelf"].Value;
             return RedirectToAction(nameof(Index));
         }
 
@@ -154,7 +159,7 @@ public sealed class UsersController : Controller
         await _userManager.SetLockoutEndDateAsync(user, DateTimeOffset.MaxValue);
         await _userManager.UpdateSecurityStampAsync(user);
 
-        TempData["StatusMessage"] = $"Deactivated '{user.Email}'.";
+        TempData["StatusMessage"] = _localizer["UserDeactivated", user.Email ?? string.Empty].Value;
         return RedirectToAction(nameof(Index));
     }
 }
