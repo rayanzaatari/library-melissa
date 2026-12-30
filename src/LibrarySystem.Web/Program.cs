@@ -24,7 +24,11 @@ builder.Services.AddLocalization();
 
 builder.Services.AddControllersWithViews()
     .AddViewLocalization()
-    .AddDataAnnotationsLocalization();
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(typeof(LibrarySystem.Web.Resources.SharedResource));
+    });
 
 builder.Services
     .AddApplication()
