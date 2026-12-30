@@ -1,13 +1,16 @@
 @using LibrarySystem.Application.DTOs.Loans
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @model IssueLoanDto
 
 @{
-    ViewData["Title"] = "Issue Loan";
+    ViewData["Title"] = Localizer["IssueLoan"];
     var borrowers = ViewBag.Borrowers as SelectList ?? Enumerable.Empty<SelectListItem>();
     var books = ViewBag.Books as SelectList ?? Enumerable.Empty<SelectListItem>();
 }
 
-<h1 class="h3 mb-3">Issue Loan</h1>
+<h1 class="h3 mb-3">@Localizer["IssueLoan"]</h1>
 
 @if (TempData["StatusMessage"] is string statusMessage)
 {
@@ -19,29 +22,29 @@
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
     <div class="col-12">
-        <label asp-for="BorrowerId" class="form-label">Borrower</label>
+        <label asp-for="BorrowerId" class="form-label">@Localizer["Borrower"]</label>
         <select asp-for="BorrowerId" asp-items="borrowers" class="form-select">
-            <option value="">Select a borrower...</option>
+            <option value="">@Localizer["SelectBorrower"]</option>
         </select>
         <span asp-validation-for="BorrowerId" class="text-danger"></span>
     </div>
 
     <div class="col-12">
-        <label asp-for="BookId" class="form-label">Book</label>
+        <label asp-for="BookId" class="form-label">@Localizer["Book"]</label>
         <select asp-for="BookId" asp-items="books" class="form-select">
-            <option value="">Select a book...</option>
+            <option value="">@Localizer["SelectBook"]</option>
         </select>
         <span asp-validation-for="BookId" class="text-danger"></span>
     </div>
 
     <div class="col-md-4">
-        <label asp-for="LoanDays" class="form-label">Loan Days</label>
+        <label asp-for="LoanDays" class="form-label">@Localizer["LoanDays"]</label>
         <input asp-for="LoanDays" type="number" class="form-control" min="1" max="90" />
         <span asp-validation-for="LoanDays" class="text-danger"></span>
     </div>
 
     <div class="col-12 d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Issue Loan</button>
+        <button type="submit" class="btn btn-primary">@Localizer["IssueLoan"]</button>
     </div>
 </form>
 

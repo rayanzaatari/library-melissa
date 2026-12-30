@@ -249,4 +249,273 @@
   <data name="PageNotFoundMessage" xml:space="preserve">
     <value>هذه الصفحة غير موجودة.</value>
   </data>
+  <data name="Loans" xml:space="preserve">
+    <value>قروض</value>
+  </data>
+  <data name="My Loans" xml:space="preserve">
+    <value>قروضي</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Books" xml:space="preserve">
+    <value>كتب</value>
+  </data>
+  <data name="BackToCatalogue" xml:space="preserve">
+    <value>العودة إلى الكتالوج</value>
+  </data>
+  <data name="CreateLibrarian" xml:space="preserve">
+    <value>إنشاء أمين مكتبة</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>8 رموز على الأقل، مع وجود رقم واحد على الأقل.</value>
+  </data>
+  <data name="User Management" xml:space="preserve">
+    <value>إدارة المستخدمين</value>
+  </data>
+  <data name="IssueLoan" xml:space="preserve">
+    <value>منح قرض</value>
+  </data>
+  <data name="OverdueLoans" xml:space="preserve">
+    <value>القروض المتأخرة</value>
+  </data>
+  <data name="CurrentLoans" xml:space="preserve">
+    <value>القروض الحالية</value>
+  </data>
+  <data name="NoActiveLoans" xml:space="preserve">
+    <value>لا توجد قروض نشطة</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>متأخر</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>كتاب</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>حالة</value>
+  </data>
+  <data name="Returned" xml:space="preserve">
+    <value>أُعيد</value>
+  </data>
+  <data name="Due (UTC)" xml:space="preserve">
+    <value>مستحق</value>
+  </data>
+  <data name="Borrowed" xml:space="preserve">
+    <value>مُستعار</value>
+  </data>
+  <data name="NoPastLoans" xml:space="preserve">
+    <value>لا توجد قروض سابقة</value>
+  </data>
+  <data name="PastLoans" xml:space="preserve">
+    <value>القروض السابقة</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>مُتَّصِل</value>
+  </data>
+  <data name="NoOverdueLoans" xml:space="preserve">
+    <value>لا توجد قروض متأخرة السداد</value>
+  </data>
+  <data name="Borrower" xml:space="preserve">
+    <value>مقترض</value>
+  </data>
+  <data name="DaysOverdue" xml:space="preserve">
+    <value>أيام تجاوزت الموعد</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>عودة</value>
+  </data>
+  <data name="SelectBorrower" xml:space="preserve">
+    <value>...اختر مقترضاً</value>
+  </data>
+  <data name="SelectBook" xml:space="preserve">
+    <value>...اختر كتاباً</value>
+  </data>
+  <data name="LoanDays" xml:space="preserve">
+    <value>أيام الإعارة</value>
+  </data>
+  <data name="AddBook" xml:space="preserve">
+    <value>إضافة كتاب</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>سمى</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>مؤلف</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>فئة</value>
+  </data>
+  <data name="InitialCopies" xml:space="preserve">
+    <value>نسخ أولية</value>
+  </data>
+  <data name="SaveBook" xml:space="preserve">
+    <value>حفظ الكتاب</value>
+  </data>
+  <data name="BooksCatalogue" xml:space="preserve">
+    <value>فهرس الكتب</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>جميع الفئات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>يبحث</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة ضبط</value>
+  </data>
+  <data name="NoSearchCriteria" xml:space="preserve">
+    <value>لم تطابق أي كتب معايير بحثك</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Available/Total" xml:space="preserve">
+    <value>المتاح / الإجمالي</value>
+  </data>
+  <data name="CheckedOut" xml:space="preserve">
+    <value>تمت المغادرة</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>تفاصيل</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="EditBook" xml:space="preserve">
+    <value>تعديل الكتاب</value>
+  </data>
+  <data name="Copies" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="AddCopies" xml:space="preserve">
+    <value>إضافة نسخ</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>يلغي</value>
+  </data>
+  <data name="TotalCopies" xml:space="preserve">
+    <value>إجمالي النسخ</value>
+  </data>
+  <data name="StockControl" xml:space="preserve">
+    <value>مراقبة المخزون</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>متاح</value>
+  </data>
+  <data name="OnLoan" xml:space="preserve">
+    <value>مُعار</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>سبب</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>تغير</value>
+  </data>
+  <data name="DateUtc" xml:space="preserve">
+    <value>تاريخ</value>
+  </data>
+  <data name="StockMovementHistory" xml:space="preserve">
+    <value>سجل حركة المخزون</value>
+  </data>
+  <data name="NoStockRecorded" xml:space="preserve">
+    <value>لم تُسجَّل أي حركات للمخزون بعد</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>يتقدم</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>كمية</value>
+  </data>
+  <data name="RemoveLost" xml:space="preserve">
+    <value>إزالة — مفقود</value>
+  </data>
+  <data name="RemoveDamaged" xml:space="preserve">
+    <value>إزالة — تالف</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>تطوير</value>
+  </data>
+  <data name="DevelopmentMode" xml:space="preserve">
+    <value>وضع التطوير</value>
+  </data>
+  <data name="DevelopmentText1" xml:space="preserve">
+    <value>لا ينبغي تمكين بيئة التطوير للتطبيقات المنشورة</value>
+  </data>
+  <data name="DevelopmentText2" xml:space="preserve">
+    <value>قد يؤدي ذلك إلى عرض معلومات حساسة من الاستثناءات للمستخدمين النهائيين.
+
+لإجراء تصحيح الأخطاء محليًا، فعّل وضع </value>
+  </data>
+  <data name="DevelopmentText5" xml:space="preserve">
+    <value>.وإعادة تشغيل التطبيق</value>
+  </data>
+  <data name="DevelopmentText3" xml:space="preserve">
+    <value>البيئة من خلال ضبط</value>
+  </data>
+  <data name="DevelopmentText4" xml:space="preserve">
+    <value>متغير بيئة لـ</value>
+  </data>
+  <data name="DevelopmentText" xml:space="preserve">
+    <value>ستعرض البيئة معلومات أكثر تفصيلاً حول الخطأ الذي حدث</value>
+  </data>
+  <data name="DevelopmentTex" xml:space="preserve">
+    <value>الانتقال إلى</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>مؤلفون</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>يحفظ</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>اسم</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>تأكيد الحذف</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>يغلق</value>
+  </data>
+  <data name="EnterToRenameOnly" xml:space="preserve">
+    <value>أدخل 0 لإعادة التسمية فقط، أو رقماً موجباً لزيادة المخزون</value>
+  </data>
+  <data name="SelectAuthor" xml:space="preserve">
+    <value>...اختر مؤلفاً</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>...اختر فئة</value>
+  </data>
+  <data name="StockReasonPlaceholder" xml:space="preserve">
+    <value>مثال: إعادة تخزين، تلف بسبب الماء، فقدان أثناء الجرد</value>
+  </data>
+  <data name="CopiesAvailableFormat" xml:space="preserve">
+    <value>{0} / {1} متاح</value>
+  </data>
+  <data name="SearchBooksPlaceholder" xml:space="preserve">
+    <value>ابحث بالعنوان أو رقم ISBN أو المؤلف...</value>
+  </data>
+  <data name="AvailableCopies" xml:space="preserve">
+    <value>النسخ المتاحة</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>الفئات</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>الإجراء</value>
+  </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>هذا الحقل مطلوب</value>
+  </data>
 </root>

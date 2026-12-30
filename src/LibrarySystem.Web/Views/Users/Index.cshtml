@@ -1,14 +1,17 @@
 @using LibrarySystem.Web.ViewModels
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @model IReadOnlyList<UserListItemViewModel>
 
 @{
-    ViewData["Title"] = "User Management";
+    ViewData["Title"] = Localizer["UserManagement"];
     var availableRoles = ViewBag.AvailableRoles as IReadOnlyList<string> ?? Array.Empty<string>();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">User Management</h1>
-    <a asp-action="CreateLibrarian" class="btn btn-primary">Create Librarian</a>
+    <h1 class="h3 mb-0">@Localizer["UserManagement"]</h1>
+    <a asp-action="CreateLibrarian" class="btn btn-primary">@Localizer["CreateLibrarian"]</a>
 </div>
 
 @if (TempData["StatusMessage"] is string statusMessage)

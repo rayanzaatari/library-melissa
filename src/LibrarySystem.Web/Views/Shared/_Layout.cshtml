@@ -47,12 +47,12 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">@Localizer["Privacy"]</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Books" asp-action="Index">Books</a>
+                            <a class="nav-link" asp-controller="Books" asp-action="Index">@Localizer["Books"]</a>
                         </li>
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Users" asp-action="Index">Users</a>
+                                <a class="nav-link" asp-controller="Users" asp-action="Index">@Localizer["Users"]</a>
                             </li>
                         }
                         @if (User.Identity?.IsAuthenticated == true)
@@ -76,15 +76,22 @@
                         @if (User.IsInRole("Admin") || User.IsInRole("Librarian"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Loans" asp-action="Create">Loans</a>
+                                <a class="nav-link" asp-controller="Loans" asp-action="Create">@Localizer["Loans"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Authors" asp-action="Index">@Localizer["Authors"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Categories" asp-action="Index">@Localizer["Categories"]</a>
                             </li>
                         }
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Loans" asp-action="MyLoans">My Loans</a>
+                                <a class="nav-link" asp-controller="Loans" asp-action="MyLoans">@Localizer["My Loans"]</a>
                             </li>
                         }
+
                     </ul>
                     <form asp-controller="Culture" asp-action="SetLanguage" method="post" class="d-flex align-items-center ms-auto">
                         @Html.AntiForgeryToken()

@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AppTitle" xml:space="preserve">
-    <value>Système de bibliothèque</value>
+    <value>Système de Bibliothèque</value>
   </data>
   <data name="Language" xml:space="preserve">
     <value>Langue</value>
@@ -142,7 +142,7 @@
     <value>Une erreur s'est produite lors du traitement de votre demande.</value>
   </data>
   <data name="RequestId" xml:space="preserve">
-    <value>ID de requête</value>
+    <value>ID de Requête</value>
   </data>
   <data name="Login" xml:space="preserve">
     <value>Connexion</value>
@@ -169,13 +169,13 @@
     <value>L'e-mail est obligatoire.</value>
   </data>
   <data name="FullName" xml:space="preserve">
-    <value>Nom complet</value>
+    <value>Nom Complet</value>
   </data>
   <data name="RememberMe" xml:space="preserve">
     <value>Se souvenir de moi</value>
   </data>
   <data name="ConfirmPassword" xml:space="preserve">
-    <value>Confirmer le mot de passe</value>
+    <value>Confirmer Mot de Passe</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Mot de passe</value>
@@ -187,7 +187,7 @@
     <value>Vous n'avez pas l'autorisation d'accéder à cette page.</value>
   </data>
   <data name="AccessDeniedTitle" xml:space="preserve">
-    <value>Accès refusé</value>
+    <value>Accès Refusé</value>
   </data>
   <data name="NeedAnAccount" xml:space="preserve">
     <value>Besoin d'un compte ?</value>
@@ -196,7 +196,7 @@
     <value>Vous avez déjà un compte ?</value>
   </data>
   <data name="ReturnToHome" xml:space="preserve">
-    <value>Retour à l’accueil</value>
+    <value>Retour à L’Accueil</value>
   </data>
   <data name="PrivacyPolicy" xml:space="preserve">
     <value>Utilisez cette page pour détailler la politique de confidentialité de votre site.</value>
@@ -217,7 +217,7 @@
     <value>Ce compte est inactif.</value>
   </data>
   <data name="RegistrationFailed" xml:space="preserve">
-    <value>Échec de l'inscription</value>
+    <value>Échec de L'Inscription</value>
   </data>
   <data name="RoleAssignmentFailed" xml:space="preserve">
     <value>Échec de l’attribution du rôle</value>
@@ -244,9 +244,276 @@
     <value>Un autre bibliothécaire vient de mettre à jour le stock de ce livre. Veuillez actualiser la page et réessayer.</value>
   </data>
   <data name="NotFound" xml:space="preserve">
-    <value>Non trouvé</value>
+    <value>Non Trouvé</value>
   </data>
   <data name="PageNotFoundMessage" xml:space="preserve">
     <value>Cette page n'existe pas.</value>
+  </data>
+  <data name="Loans" xml:space="preserve">
+    <value>Prêts</value>
+  </data>
+  <data name="My Loans" xml:space="preserve">
+    <value>Mes Prêts</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="Books" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="BackToCatalogue" xml:space="preserve">
+    <value>Retour au Catalogue</value>
+  </data>
+  <data name="CreateLibrarian" xml:space="preserve">
+    <value>Créer un Bibliothécaire</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>8 caractères minimum, dont au moins un chiffre.</value>
+  </data>
+  <data name="User Management" xml:space="preserve">
+    <value>Gestion des Utilisateurs</value>
+  </data>
+  <data name="IssueLoan" xml:space="preserve">
+    <value>Accorder un Prêt</value>
+  </data>
+  <data name="OverdueLoans" xml:space="preserve">
+    <value>Prêts en Retard</value>
+  </data>
+  <data name="CurrentLoans" xml:space="preserve">
+    <value>Prêts en Cours</value>
+  </data>
+  <data name="NoActiveLoans" xml:space="preserve">
+    <value>Aucun prêt en cours.</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>En Retard</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>Livre</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="Returned" xml:space="preserve">
+    <value>Retourné</value>
+  </data>
+  <data name="Due (UTC)" xml:space="preserve">
+    <value>Dû</value>
+  </data>
+  <data name="Borrowed" xml:space="preserve">
+    <value>Emprunté</value>
+  </data>
+  <data name="NoPastLoans" xml:space="preserve">
+    <value>Aucun prêt antérieur.</value>
+  </data>
+  <data name="PastLoans" xml:space="preserve">
+    <value>Prêts Antérieurs</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="NoOverdueLoans" xml:space="preserve">
+    <value>Aucun prêt en souffrance.</value>
+  </data>
+  <data name="Borrower" xml:space="preserve">
+    <value>Emprunteur</value>
+  </data>
+  <data name="DaysOverdue" xml:space="preserve">
+    <value>Jours de Retard</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="SelectBorrower" xml:space="preserve">
+    <value>Sélectionnez un emprunteur...</value>
+  </data>
+  <data name="SelectBook" xml:space="preserve">
+    <value>Sélectionnez un livre...</value>
+  </data>
+  <data name="LoanDays" xml:space="preserve">
+    <value>Jours de Prêt</value>
+  </data>
+  <data name="AddBook" xml:space="preserve">
+    <value>Ajouter un Livre</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Titre</value>
+  </data>
+  <data name="ISBN" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>Auteur</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="InitialCopies" xml:space="preserve">
+    <value>Exemplaires Initiaux</value>
+  </data>
+  <data name="SaveBook" xml:space="preserve">
+    <value>Enregistrer le Livre</value>
+  </data>
+  <data name="BooksCatalogue" xml:space="preserve">
+    <value>Catalogue des Livres</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Toutes les Catégories</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Recherche</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="NoSearchCriteria" xml:space="preserve">
+    <value>Aucun livre ne correspond à vos critères de recherche.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actes</value>
+  </data>
+  <data name="Available/Total" xml:space="preserve">
+    <value>Disponible / Total</value>
+  </data>
+  <data name="CheckedOut" xml:space="preserve">
+    <value>Consulté</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="EditBook" xml:space="preserve">
+    <value>Modifier le Livre</value>
+  </data>
+  <data name="Copies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="AddCopies" xml:space="preserve">
+    <value>Ajouter des Copies</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>Enregistrer les Modifications</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="TotalCopies" xml:space="preserve">
+    <value>Nombre Total de Copies</value>
+  </data>
+  <data name="StockControl" xml:space="preserve">
+    <value>Gestion des Stocks</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+  <data name="OnLoan" xml:space="preserve">
+    <value>En Prêt</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Raison</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Changer</value>
+  </data>
+  <data name="DateUtc" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="StockMovementHistory" xml:space="preserve">
+    <value>Historique des Mouvements de Stock</value>
+  </data>
+  <data name="NoStockRecorded" xml:space="preserve">
+    <value>Aucun mouvement de stock enregistré pour l'instant.</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Appliquer</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="RemoveLost" xml:space="preserve">
+    <value>Supprimer — Perdu</value>
+  </data>
+  <data name="RemoveDamaged" xml:space="preserve">
+    <value>Supprimer — Endommagé</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Développement</value>
+  </data>
+  <data name="DevelopmentMode" xml:space="preserve">
+    <value>Mode Développement</value>
+  </data>
+  <data name="DevelopmentText1" xml:space="preserve">
+    <value>L'environnement de développement ne devrait pas être activé pour les applications déployées.</value>
+  </data>
+  <data name="DevelopmentText2" xml:space="preserve">
+    <value>Cela peut entraîner l'affichage d'informations sensibles issues d'exceptions aux utilisateurs finaux.</value>
+  </data>
+  <data name="DevelopmentText5" xml:space="preserve">
+    <value>et en redémarrant l’application.</value>
+  </data>
+  <data name="DevelopmentText3" xml:space="preserve">
+    <value>environnement en définissant le</value>
+  </data>
+  <data name="DevelopmentText4" xml:space="preserve">
+    <value>variable d’environnement vers</value>
+  </data>
+  <data name="DevelopmentText" xml:space="preserve">
+    <value>l’environnement affichera des informations plus détaillées sur l’erreur qui s’est produite.</value>
+  </data>
+  <data name="DevelopmentTex" xml:space="preserve">
+    <value>Passer à</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>Auteurs</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Créer</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Sauvegarder</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>Confirmer Suppression</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="EnterToRenameOnly" xml:space="preserve">
+    <value>Saisissez 0 pour effectuer uniquement un changement de nom, ou un nombre positif pour augmenter le stock.</value>
+  </data>
+  <data name="SelectAuthor" xml:space="preserve">
+    <value>Sélectionnez un auteur...</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>Sélectionnez une catégorie...</value>
+  </data>
+  <data name="StockReasonPlaceholder" xml:space="preserve">
+    <value>ex. Réapprovisionnement, dégât des eaux, manquant lors de l'inventaire</value>
+  </data>
+  <data name="CopiesAvailableFormat" xml:space="preserve">
+    <value>{0} / {1} disponible(s)</value>
+  </data>
+  <data name="SearchBooksPlaceholder" xml:space="preserve">
+    <value>Rechercher par titre, ISBN ou auteur...</value>
+  </data>
+  <data name="AvailableCopies" xml:space="preserve">
+    <value>Copies disponibles</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>Veuillez remplir ce champ.</value>
   </data>
 </root>

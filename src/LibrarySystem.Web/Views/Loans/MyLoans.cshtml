@@ -1,28 +1,31 @@
 @using LibrarySystem.Application.DTOs.Loans
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @model IReadOnlyList<BorrowerLoanDto>
 
 @{
-    ViewData["Title"] = "My Loans";
+    ViewData["Title"] = Localizer["My Loans"];
     var activeLoans = Model.Where(l => !l.IsReturned).ToList();
     var pastLoans = Model.Where(l => l.IsReturned).ToList();
 }
 
-<h1 class="h3 mb-3">My Loans</h1>
+<h1 class="h3 mb-3">@Localizer["My Loans"]</h1>
 
-<h2 class="h5 mt-4">Current Loans</h2>
+<h2 class="h5 mt-4">@Localizer["CurrentLoans"]</h2>
 @if (activeLoans.Count == 0)
 {
-    <div class="alert alert-info">No active loans.</div>
+    <div class="alert alert-info">@Localizer["NoActiveLoans."]</div>
 }
 else
 {
     <table class="table table-striped align-middle">
         <thead>
             <tr>
-                <th>Book</th>
-                <th>Borrowed (UTC)</th>
-                <th>Due (UTC)</th>
-                <th>Status</th>
+                <th>@Localizer["Book"]</th>
+                <th>@Localizer["Borrowed"]</th>
+                <th>@Localizer["Due (UTC)"]</th>
+                <th>@Localizer["Status"]</th>
             </tr>
         </thead>
         <tbody>
@@ -35,11 +38,11 @@ else
                     <td>
                         @if (loan.IsOverdue)
                         {
-                            <span class="badge bg-danger">Overdue</span>
+                            <span class="badge bg-danger">@Localizer["Overdue"]</span>
                         }
                         else
                         {
-                            <span class="badge bg-primary">Active</span>
+                            <span class="badge bg-primary">@Localizer["Active"]</span>
                         }
                     </td>
                 </tr>
@@ -48,20 +51,20 @@ else
     </table>
 }
 
-<h2 class="h5 mt-4">Past Loans</h2>
+<h2 class="h5 mt-4">@Localizer["PastLoans"]</h2>
 @if (pastLoans.Count == 0)
 {
-    <div class="alert alert-secondary">No past loans.</div>
+    <div class="alert alert-secondary">@Localizer["NoPastLoans"]</div>
 }
 else
 {
     <table class="table table-striped align-middle">
         <thead>
             <tr>
-                <th>Book</th>
-                <th>Borrowed (UTC)</th>
-                <th>Due (UTC)</th>
-                <th>Returned (UTC)</th>
+                <th>@Localizer["Book"]</th>
+                <th>@Localizer["Borrowed"]</th>
+                <th>@Localizer["Due (UTC)"]</th>
+                <th>@Localizer["Returned"]</th>
             </tr>
         </thead>
         <tbody>

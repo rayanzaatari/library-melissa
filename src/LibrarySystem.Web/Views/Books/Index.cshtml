@@ -1,16 +1,19 @@
 @using LibrarySystem.Application.DTOs.Books
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @using Microsoft.AspNetCore.Mvc.Rendering
 @model IReadOnlyList<BookListItemDto>
 
 @{
-    ViewData["Title"] = "Books Catalogue";
+    ViewData["Title"] = Localizer["BooksCatalogue"];
     var search = ViewBag.Search as string;
     var categories = ViewBag.Categories as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>());
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Books Catalogue</h1>
-    <a asp-action="Create" class="btn btn-primary">Add Book</a>
+    <h1 class="h3 mb-0">@Localizer["BooksCatalogue"]</h1>
+    <a asp-action="Create" class="btn btn-primary">@Localizer["AddBook"]</a>
 </div>
 
 @if (TempData["StatusMessage"] is string statusMessage)
@@ -24,22 +27,22 @@
                name="search"
                value="@search"
                class="form-control"
-               placeholder="Search by title, ISBN, or author..." />
+               placeholder="@Localizer["SearchBooksPlaceholder"]" />
     </div>
     <div class="col-md-4">
         <select name="categoryId" asp-items="categories" class="form-select">
-            <option value="">All Categories</option>
+            <option value="">@Localizer["AllCategories"]</option>
         </select>
     </div>
     <div class="col-md-2 d-flex gap-2">
-        <button type="submit" class="btn btn-outline-primary w-100">Search</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        <button type="submit" class="btn btn-outline-primary w-100">@Localizer["Search"]</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Reset"]</a>
     </div>
 </form>
 
 @if (Model.Count == 0)
 {
-    <div class="alert alert-info">No books matched your search criteria.</div>
+    <div class="alert alert-info">@Localizer["NoSearchCriteria"]</div>
 }
 else
 {
@@ -47,12 +50,12 @@ else
         <table class="table table-striped align-middle">
             <thead>
                 <tr>
-                    <th>Title</th>
-                    <th>ISBN</th>
-                    <th>Author</th>
-                    <th>Category</th>
-                    <th class="text-end">Available / Total</th>
-                    <th class="text-end">Actions</th>
+                    <th>@Localizer["Title"]</th>
+                    <th>@Localizer["ISBN"]</th>
+                    <th>@Localizer["Author"]</th>
+                    <th>@Localizer["Category"]</th>
+                    <th class="text-end">@Localizer["Available/Total"]</th>
+                    <th class="text-end">@Localizer["Actions"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,16 +69,16 @@ else
                         <td class="text-end">
                             @if (book.AvailableCopies > 0)
                             {
-                                <span class="badge bg-success">@book.AvailableCopies / @book.TotalCopies available</span>
+                                <span class="badge bg-success">@Localizer["CopiesAvailableFormat", book.AvailableCopies, book.TotalCopies]</span>
                             }
                             else
                             {
-                                <span class="badge bg-secondary">Checked out</span>
+                                <span class="badge bg-secondary">@Localizer["CheckedOut"]</span>
                             }
                         </td>
                         <td class="text-end text-nowrap">
-                            <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-outline-secondary">Details</a>
-                            <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-outline-secondary">@Localizer["Details"]</a>
+                            <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">@Localizer["Edit"]</a>
                         </td>
                     </tr>
                 }
