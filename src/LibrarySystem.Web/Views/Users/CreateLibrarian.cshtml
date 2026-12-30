@@ -1,11 +1,14 @@
 @using LibrarySystem.Web.ViewModels
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @model CreateLibrarianViewModel
 
 @{
-    ViewData["Title"] = "Create Librarian";
+    ViewData["Title"] = Localizer["CreateLibrarian"];
 }
 
-<h1 class="h3 mb-3">Create Librarian</h1>
+<h1 class="h3 mb-3">@Localizer["CreateLibrarian"]</h1>
 
 <form asp-action="CreateLibrarian" method="post" class="row g-3" style="max-width: 600px;">
     @Html.AntiForgeryToken()
@@ -26,12 +29,12 @@
     <div class="col-12">
         <label asp-for="Password" class="form-label"></label>
         <input asp-for="Password" type="password" class="form-control" required />
-        <div class="form-text">Minimum 8 characters, at least one digit.</div>
+        <div class="form-text">@Localizer["PasswordLength"]</div>
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
 
     <div class="col-12 d-flex gap-2">
-        <button type="submit" class="btn btn-primary">Create Librarian</button>
+        <button type="submit" class="btn btn-primary">@Localizer["CreateLibrarian"]</button>
         <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
     </div>
 </form>

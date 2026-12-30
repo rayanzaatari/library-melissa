@@ -1,26 +1,27 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using LibrarySystem.Web.Resources;
 
 namespace LibrarySystem.Web.Models.Account;
 
 public class RegisterViewModel
 {
-    [Required(ErrorMessage = "FullNameRequired")]
+    [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "FullNameRequired")]
     [Display(Name = "FullName")]
     public string FullName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "EmailRequired")]
-    [EmailAddress(ErrorMessage = "EmailInvalid")]
+    [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "EmailRequired")]
+    [EmailAddress(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "EmailInvalid")]
     [Display(Name = "Email")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "PasswordRequired")]
+    [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "PasswordRequired")]
     [DataType(DataType.Password)]
     [Display(Name = "Password")]
     public string Password { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "PasswordRequired")]
+    [Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "PasswordRequired")]
     [DataType(DataType.Password)]
-    [Compare(nameof(Password), ErrorMessage = "PasswordsDoNotMatch")]
+    [Compare(nameof(Password), ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = "PasswordsDoNotMatch")]
     [Display(Name = "ConfirmPassword")]
     public string ConfirmPassword { get; set; } = string.Empty;
 }

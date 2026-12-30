@@ -1,4 +1,7 @@
 @using LibrarySystem.Application.DTOs.Books
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
 @model BookDetailsDto
 
 @{
@@ -8,8 +11,8 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">@Model.Title</h1>
     <div class="d-flex gap-2">
-        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
-        <a asp-action="Index" class="btn btn-outline-secondary">Back to Catalogue</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@Localizer["Edit"]</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["BackToCatalogue"]</a>
     </div>
 </div>
 
@@ -19,19 +22,19 @@
 }
 
 <dl class="row">
-    <dt class="col-sm-3">ISBN</dt>
+    <dt class="col-sm-3">@Localizer["ISBN"]</dt>
     <dd class="col-sm-9">@Model.Isbn</dd>
 
-    <dt class="col-sm-3">Author</dt>
+    <dt class="col-sm-3">@Localizer["Author"]</dt>
     <dd class="col-sm-9">@Model.AuthorName</dd>
 
-    <dt class="col-sm-3">Category</dt>
+    <dt class="col-sm-3">@Localizer["Category"]</dt>
     <dd class="col-sm-9">@Model.CategoryName</dd>
 
-    <dt class="col-sm-3">Available Copies</dt>
+    <dt class="col-sm-3">@Localizer["AvailableCopies"]</dt>
     <dd class="col-sm-9">@Model.AvailableCopies</dd>
 
-    <dt class="col-sm-3">Total Copies</dt>
+    <dt class="col-sm-3">@Localizer["TotalCopies"]</dt>
     <dd class="col-sm-9">@Model.TotalCopies</dd>
 </dl>
 
@@ -47,21 +50,21 @@
 
 <div class="card mt-4">
     <div class="card-header">
-        <strong>Stock Control</strong>
+        <strong>@Localizer["StockControl"]</strong>
     </div>
     <div class="card-body">
         <div class="row text-center mb-3">
             <div class="col-4">
                 <div class="fw-bold fs-5">@Model.TotalCopies</div>
-                <div class="text-muted small">Total Copies</div>
+                <div class="text-muted small">@Localizer["TotalCopies"]</div>
             </div>
             <div class="col-4">
                 <div class="fw-bold fs-5">@Model.AvailableCopies</div>
-                <div class="text-muted small">Available</div>
+                <div class="text-muted small">@Localizer["AvailableCopies"]</div>
             </div>
             <div class="col-4">
                 <div class="fw-bold fs-5">@onLoan</div>
-                <div class="text-muted small">On Loan</div>
+                <div class="text-muted small">@Localizer["OnLoan"]</div>
             </div>
         </div>
 
@@ -70,26 +73,26 @@
             <input type="hidden" name="BookId" value="@Model.Id" />
 
             <div class="col-md-3">
-                <label class="form-label">Action</label>
+                <label class="form-label">@Localizer["Action"]</label>
                 <select name="ActionType" class="form-select" required>
-                    <option value="Add">Add Copies</option>
-                    <option value="Damaged">Remove — Damaged</option>
-                    <option value="Lost">Remove — Lost</option>
+                    <option value="Add">@Localizer["AddCopies"]</option>
+                    <option value="Damaged">@Localizer["RemoveDamaged"]</option>
+                    <option value="Lost">@Localizer["RemoveLost"]</option>
                 </select>
             </div>
 
             <div class="col-md-2">
-                <label class="form-label">Quantity</label>
+                <label class="form-label">@Localizer["Quantity"]</label>
                 <input type="number" name="Quantity" class="form-control" min="1" value="1" required />
             </div>
 
             <div class="col-md-5">
-                <label class="form-label">Reason</label>
-                <input type="text" name="Reason" class="form-control" placeholder="e.g., Restock, water damage, missing shelf audit" required />
+                <label class="form-label">@Localizer["Reason"]</label>
+                <input type="text" name="Reason" class="form-control" placeholder="@Localizer["StockReasonPlaceholder"]" required />
             </div>
 
             <div class="col-md-2 d-grid">
-                <button type="submit" class="btn btn-primary">Apply</button>
+                <button type="submit" class="btn btn-primary">@Localizer["Apply"]</button>
             </div>
         </form>
     </div>
@@ -97,12 +100,12 @@
 
 <div class="card mt-4">
     <div class="card-header">
-        <strong>Stock Movement History</strong>
+        <strong>@Localizer["StockMovementHistory"]</strong>
     </div>
     <div class="card-body p-0">
         @if (history.Count == 0)
         {
-            <p class="text-muted p-3 mb-0">No stock movements recorded yet.</p>
+            <p class="text-muted p-3 mb-0">@Localizer["NoStockRecorded"]</p>
         }
         else
         {
@@ -110,9 +113,9 @@
                 <table class="table table-striped mb-0">
                     <thead>
                         <tr>
-                            <th>Date (UTC)</th>
-                            <th>Change</th>
-                            <th>Reason</th>
+                            <th>@Localizer["DateUtc"]</th>
+                            <th>@Localizer["Change"]</th>
+                            <th>@Localizer["Reason"]</th>
                         </tr>
                     </thead>
                     <tbody>
