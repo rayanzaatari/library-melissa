@@ -1,0 +1,58 @@
+@using LibrarySystem.Application.DTOs.Books
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@model UpdateBookDto
+
+@{
+    ViewData["Title"] = Localizer["EditBook"];
+    var isbn = ViewBag.Isbn as string;
+    var totalCopies = ViewBag.TotalCopies as int?;
+    var availableCopies = ViewBag.AvailableCopies as int?;
+}
+
+<h1 class="h3 mb-3">@Localizer["EditBook"]</h1>
+
+@if (!string.IsNullOrWhiteSpace(isbn) || totalCopies.HasValue)
+{
+    <div class="card mb-3">
+        <div class="card-body py-2">
+            @if (!string.IsNullOrWhiteSpace(isbn))
+            {
+                <span class="me-3"><strong>@Localizer["ISBN"]:</strong> @isbn</span>
+            }
+            @if (totalCopies.HasValue && availableCopies.HasValue)
+            {
+                <span><strong>@Localizer["Copies"]:</strong> @Localizer["CopiesAvailableFormat", availableCopies.Value, totalCopies.Value]</span>
+            }
+        </div>
+    </div>
+}
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Title" class="form-label">@Localizer["Title"]</label>
+        <input asp-for="Title" class="form-control" required />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="AdditionalCopies" class="form-label">@Localizer["AddCopies"]</label>
+        <input asp-for="AdditionalCopies" type="number" min="0" class="form-control" />
+        <div class="form-text">@Localizer["EnterToRenameOnly"]</div>
+        <span asp-validation-for="AdditionalCopies" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">@Localizer["SaveChanges"]</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

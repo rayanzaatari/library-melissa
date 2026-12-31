@@ -1,0 +1,92 @@
+﻿@using LibrarySystem.Application.Common
+@using LibrarySystem.Application.DTOs.Loans
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@model PagedResult<OverdueLoanDto>
+
+@{
+    ViewData["Title"] = Localizer["OverdueLoans"];
+    var pageSize = ViewBag.PageSize is int size ? size : 10;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Localizer["OverdueLoans"]</h1>
+    <a asp-action="Create" class="btn btn-outline-primary btn-sm">@Localizer["IssueLoan"]</a>
+</div>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@statusMessage</div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-info" role="alert">@Localizer["NoOverdueLoans"]</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>@Localizer["Book"]</th>
+                    <th>@Localizer["Borrower"]</th>
+                    <th>@Localizer["Borrowed"]</th>
+                    <th>@Localizer["Due (UTC)"]</th>
+                    <th>@Localizer["DaysOverdue"]</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var loan in Model.Items)
+                {
+                    <tr>
+                        <td>@loan.BookTitle</td>
+                        <td>@loan.BorrowerId</td>
+                        <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                        <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            <span class="badge bg-danger">@loan.DaysOverdue d</span>
+                        </td>
+                        <td class="text-end">
+                            <form asp-action="Return" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="loanId" value="@loan.LoanId" />
+                                <button type="submit" class="btn btn-sm btn-success">@Localizer["Return"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Overdue loans pagination">
+            <span class="text-muted small">
+                @Localizer["PageOfFormat", Model.PageNumber, Model.TotalPages]
+            </span>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary @(Model.HasPreviousPage ? "" : "disabled")"
+                   asp-action="Overdue"
+                   asp-route-page="@(Model.PageNumber - 1)"
+                   asp-route-pageSize="@pageSize">
+                    @Localizer["Previous"]
+                </a>
+                <a class="btn btn-outline-primary @(Model.HasNextPage ? "" : "disabled")"
+                   asp-action="Overdue"
+                   asp-route-page="@(Model.PageNumber + 1)"
+                   asp-route-pageSize="@pageSize">
+                    @Localizer["Next"]
+                </a>
+            </div>
+        </nav>
+    }
+}

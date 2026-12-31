@@ -1,0 +1,25 @@
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@model LibrarySystem.Web.ViewModels.Authors.AuthorListItemVm
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Delete"];
+}
+
+<h1 class="h3 mb-3">@Localizer["Delete"]</h1>
+
+<div class="alert alert-warning">
+    @Localizer["ConfirmDelete"]
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@Localizer["Name"]</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">@Localizer["Delete"]</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+</form>

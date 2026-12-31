@@ -1,0 +1,89 @@
+@using System.Text.Json
+@using LibrarySystem.Application.DTOs.Books
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model CreateBookDto
+
+@{
+    ViewData["Title"] = Localizer["AddBook"];
+    var authors = ViewBag.Authors as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>());
+    var categories = ViewBag.Categories as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>());
+    var fieldRequiredJs = JsonSerializer.Serialize(Localizer["FieldRequired"].Value);
+    var initialCopiesMinJs = JsonSerializer.Serialize(Localizer["InitialCopiesMinZero"].Value);
+}
+
+<h1 class="h3 mb-3">@Localizer["AddBook"]</h1>
+
+<form asp-action="Create" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Title" class="form-label">@Localizer["Title"]</label>
+        <input asp-for="Title"
+               class="form-control"
+               required
+               oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Isbn" class="form-label">@Localizer["ISBN"]</label>
+        <input asp-for="Isbn"
+               class="form-control"
+               required
+               oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="Isbn" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="AuthorId" class="form-label">@Localizer["Author"]</label>
+        <select asp-for="AuthorId"
+                asp-items="authors"
+                class="form-select"
+                required
+                oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                onchange="this.setCustomValidity('')">
+            <option value="">@Localizer["SelectAuthor"]</option>
+        </select>
+        <span asp-validation-for="AuthorId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label">@Localizer["Category"]</label>
+        <select asp-for="CategoryId"
+                asp-items="categories"
+                class="form-select"
+                required
+                oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                onchange="this.setCustomValidity('')">
+            <option value="">@Localizer["SelectCategory"]</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="InitialCopies" class="form-label">@Localizer["InitialCopies"]</label>
+        <input asp-for="InitialCopies"
+               type="number"
+               min="0"
+               class="form-control"
+               required
+               oninvalid="@($"this.setCustomValidity(this.validity.rangeUnderflow ? {initialCopiesMinJs} : {fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="InitialCopies" class="text-danger"></span>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">@Localizer["SaveBook"]</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

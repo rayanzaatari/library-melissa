@@ -1,0 +1,107 @@
+@using LibrarySystem.Application.Common
+@using LibrarySystem.Application.DTOs.Loans
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@model PagedResult<BorrowerLoanDto>
+
+@{
+    ViewData["Title"] = Localizer["My Loans"];
+    var pageSize = ViewBag.PageSize is int size ? size : 10;
+    var activeLoans = Model.Items.Where(l => !l.IsReturned).ToList();
+    var pastLoans = Model.Items.Where(l => l.IsReturned).ToList();
+}
+
+<h1 class="h3 mb-3">@Localizer["My Loans"]</h1>
+
+<h2 class="h5 mt-4">@Localizer["CurrentLoans"]</h2>
+@if (activeLoans.Count == 0)
+{
+    <div class="alert alert-info">@Localizer["NoActiveLoans"]</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>@Localizer["Book"]</th>
+                <th>@Localizer["Borrowed"]</th>
+                <th>@Localizer["Due (UTC)"]</th>
+                <th>@Localizer["Status"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in activeLoans)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (loan.IsOverdue)
+                        {
+                            <span class="badge bg-danger">@Localizer["Overdue"]</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">@Localizer["Active"]</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="h5 mt-4">@Localizer["PastLoans"]</h2>
+@if (pastLoans.Count == 0)
+{
+    <div class="alert alert-secondary">@Localizer["NoPastLoans"]</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>@Localizer["Book"]</th>
+                <th>@Localizer["Borrowed"]</th>
+                <th>@Localizer["Due (UTC)"]</th>
+                <th>@Localizer["Returned"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in pastLoans)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.ReturnedAtUtc?.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="My loans pagination">
+        <span class="text-muted small">
+            @Localizer["PageOfFormat", Model.PageNumber, Model.TotalPages]
+        </span>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-primary @(Model.HasPreviousPage ? "" : "disabled")"
+               asp-action="MyLoans"
+               asp-route-page="@(Model.PageNumber - 1)"
+               asp-route-pageSize="@pageSize">
+                @Localizer["Previous"]
+            </a>
+            <a class="btn btn-outline-primary @(Model.HasNextPage ? "" : "disabled")"
+               asp-action="MyLoans"
+               asp-route-page="@(Model.PageNumber + 1)"
+               asp-route-pageSize="@pageSize">
+                @Localizer["Next"]
+            </a>
+        </div>
+    </nav>
+}

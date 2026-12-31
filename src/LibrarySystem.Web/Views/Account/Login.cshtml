@@ -13,13 +13,13 @@
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div>
-        <label asp-for="Email"></label>
+        <label asp-for="Email">@Localizer["Email"]</label>
         <input asp-for="Email" />
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
 
     <div>
-        <label asp-for="Password"></label>
+        <label asp-for="Password">@Localizer["Password"]</label>
         <input asp-for="Password" type="password" />
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
@@ -27,7 +27,7 @@
     <div>
         <label>
             <input asp-for="RememberMe" type="checkbox" />
-            @Html.DisplayNameFor(m => m.RememberMe)
+            @Localizer["RememberMe"]
         </label>
     </div>
 

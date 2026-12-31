@@ -1,0 +1,164 @@
+@using System.Text.Json
+@using LibrarySystem.Application.DTOs.Books
+@using Microsoft.Extensions.Localization
+@using LibrarySystem.Web.Resources
+@inject IStringLocalizer<SharedResource> Localizer
+@model BookDetailsDto
+
+@{
+    ViewData["Title"] = Model.Title;
+    var fieldRequiredJs = JsonSerializer.Serialize(Localizer["FieldRequired"].Value);
+    var quantityMinJs = JsonSerializer.Serialize(Localizer["QuantityMinOne"].Value);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Model.Title</h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@Localizer["Edit"]</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["BackToCatalogue"]</a>
+    </div>
+</div>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="alert">@Localizer[statusMessage]</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">@Localizer["ISBN"]</dt>
+    <dd class="col-sm-9">@Model.Isbn</dd>
+
+    <dt class="col-sm-3">@Localizer["Author"]</dt>
+    <dd class="col-sm-9">@Model.AuthorName</dd>
+
+    <dt class="col-sm-3">@Localizer["Category"]</dt>
+    <dd class="col-sm-9">@Model.CategoryName</dd>
+
+    <dt class="col-sm-3">@Localizer["AvailableCopies"]</dt>
+    <dd class="col-sm-9">@Model.AvailableCopies</dd>
+
+    <dt class="col-sm-3">@Localizer["TotalCopies"]</dt>
+    <dd class="col-sm-9">@Model.TotalCopies</dd>
+</dl>
+
+@{
+    var history = ViewBag.StockHistory as IReadOnlyList<StockMovementDto> ?? Array.Empty<StockMovementDto>();
+    var onLoan = Model.TotalCopies - Model.AvailableCopies;
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger mt-3" role="alert">@Localizer[errorMessage]</div>
+}
+
+<div class="card mt-4">
+    <div class="card-header">
+        <strong>@Localizer["StockControl"]</strong>
+    </div>
+    <div class="card-body">
+        <div class="row text-center mb-3">
+            <div class="col-4">
+                <div class="fw-bold fs-5">@Model.TotalCopies</div>
+                <div class="text-muted small">@Localizer["TotalCopies"]</div>
+            </div>
+            <div class="col-4">
+                <div class="fw-bold fs-5">@Model.AvailableCopies</div>
+                <div class="text-muted small">@Localizer["AvailableCopies"]</div>
+            </div>
+            <div class="col-4">
+                <div class="fw-bold fs-5">@onLoan</div>
+                <div class="text-muted small">@Localizer["OnLoan"]</div>
+            </div>
+        </div>
+
+        <form asp-action="AdjustStock" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="BookId" value="@Model.Id" />
+
+            <div class="col-md-3">
+                <label class="form-label">@Localizer["Action"]</label>
+                <select name="ActionType"
+                        class="form-select"
+                        required
+                        oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                        oninput="this.setCustomValidity('')">
+                    <option value="Add">@Localizer["AddCopies"]</option>
+                    <option value="Damaged">@Localizer["RemoveDamaged"]</option>
+                    <option value="Lost">@Localizer["RemoveLost"]</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label">@Localizer["Quantity"]</label>
+                <input type="number"
+                       name="Quantity"
+                       class="form-control"
+                       min="1"
+                       value="1"
+                       required
+                       oninvalid="@($"this.setCustomValidity(this.validity.rangeUnderflow ? {quantityMinJs} : {fieldRequiredJs})")"
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label">@Localizer["Reason"]</label>
+                <input type="text"
+                       name="Reason"
+                       class="form-control"
+                       placeholder="@Localizer["StockReasonPlaceholder"]"
+                       required
+                       oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">@Localizer["Apply"]</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <strong>@Localizer["StockMovementHistory"]</strong>
+    </div>
+    <div class="card-body p-0">
+        @if (history.Count == 0)
+        {
+            <p class="text-muted p-3 mb-0">@Localizer["NoStockRecorded"]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["DateUtc"]</th>
+                            <th>@Localizer["Change"]</th>
+                            <th>@Localizer["Reason"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in history)
+                        {
+                            <tr>
+                                <td>@item.OccurredAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>
+                                    @if (item.QuantityDelta > 0)
+                                    {
+                                        <span class="badge bg-success">+@item.QuantityDelta</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@item.QuantityDelta</span>
+                                    }
+                                </td>
+                                <td>@item.Reason</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
