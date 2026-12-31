@@ -91,6 +91,14 @@
                                 <a class="nav-link" asp-controller="Loans" asp-action="MyLoans">@Localizer["My Loans"]</a>
                             </li>
                         }
+                        @if (User.IsInRole("Admin") || User.IsInRole("Librarian"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Loans" asp-action="Overdue">
+                                    @Localizer["OverdueLoans"]
+                                </a>
+                            </li>
+                        }
 
                     </ul>
                     <form asp-controller="Culture" asp-action="SetLanguage" method="post" class="d-flex align-items-center ms-auto">

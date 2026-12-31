@@ -3,7 +3,6 @@ using LibrarySystem.Application.Abstractions.Time;
 using LibrarySystem.Web.Models;
 using LibrarySystem.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.FileProviders;
 using System.Diagnostics;
 
 namespace LibrarySystem.Web.Controllers;
@@ -41,10 +40,11 @@ public sealed class HomeController : Controller
 
         return View(model);
     }
-
+    public IActionResult Privacy() => View();
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
 }

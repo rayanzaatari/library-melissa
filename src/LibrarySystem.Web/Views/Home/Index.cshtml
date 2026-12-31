@@ -1,11 +1,51 @@
-﻿@using Microsoft.Extensions.Localization
+@model LibrarySystem.Web.ViewModels.DashboardViewModel
+@using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
 @inject IStringLocalizer<SharedResource> Localizer
+
 @{
-    ViewData["Title"] = Localizer["Home"];
+    ViewData["Title"] = Localizer["Dashboard"];
 }
 
-<div class="text-center">
+<div class="text-center mb-4">
     <h1 class="display-4">@Localizer["Welcome to LibrarySystem"]</h1>
-    <p>@Localizer["LearnAbout"] <a href="https://learn.microsoft.com/aspnet/core">@Localizer["BuildWebApps"]</a>.</p>
+</div>
+
+<div class="row g-3 my-2">
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["TotalBooks"]</div>
+                <div class="fs-3 fw-semibold">@Model.TotalBooks</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["AvailableCopies"]</div>
+                <div class="fs-3 fw-semibold">@Model.AvailableCopies</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["ActiveLoans"]</div>
+                <div class="fs-3 fw-semibold">@Model.ActiveLoans</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted small">@Localizer["OverdueLoans"]</div>
+                <div class="fs-3 fw-semibold">@Model.OverdueLoans</div>
+                <a asp-controller="Loans" asp-action="Overdue" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
 </div>
