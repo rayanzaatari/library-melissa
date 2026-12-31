@@ -557,9 +557,6 @@
 	<data name="Librarian" xml:space="preserve">
     <value>أمين مكتبة</value>
   </data>
-	<data name="FieldRequired" xml:space="preserve">
-    <value>يرجى ملء هذا الحقل.</value>
-  </data>
 	<data name="QuantityMinOne" xml:space="preserve">
     <value>يجب أن تكون الكمية 1 على الأقل.</value>
   </data>
@@ -664,5 +661,23 @@
   </data>
 	<data name="UserDeactivated" xml:space="preserve">
     <value>تم تعطيل '{0}'.</value>
+  </data>
+	<data name="Dashboard" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+	<data name="TotalBooks" xml:space="preserve">
+    <value>إجمالي الكتب</value>
+  </data>
+	<data name="ActiveLoans" xml:space="preserve">
+    <value>الإعارات النشطة</value>
+  </data>
+	<data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+	<data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+	<data name="PageOfFormat" xml:space="preserve">
+    <value>صفحة {0} من {1}</value>
   </data>
 </root>

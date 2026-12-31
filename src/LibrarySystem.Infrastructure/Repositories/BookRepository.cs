@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -19,30 +20,32 @@ public sealed class BookRepository : IBookRepository
         Guid? categoryId,
         CancellationToken cancellationToken = default)
     {
-        var query = _dbContext.Books.AsNoTracking().AsQueryable();
-
-        if (categoryId.HasValue)
-        {
-            query = query.Where(b => b.CategoryId == categoryId.Value);
-        }
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim()
-                .Replace("[", "[[]")
-                .Replace("%", "[%]")
-                .Replace("_", "[_]");
-            var pattern = $"%{term}%";
-
-            query = query.Where(b =>
-                EF.Functions.Like(b.Title, pattern) ||
-                EF.Functions.Like(b.Isbn, pattern) ||
-                _dbContext.Authors.Any(a => a.Id == b.AuthorId && EF.Functions.Like(a.Name, pattern)));
-        }
-
+        var query = BuildSearchQuery(search, categoryId);
         return await query
             .OrderBy(b => b.Title)
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<PagedResult<Book>> SearchPagedAsync(
+        string? search,
+        Guid? categoryId,
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var safePageNumber = Math.Max(1, pageNumber);
+        var safePageSize = Math.Clamp(pageSize, 1, 100);
+
+        var query = BuildSearchQuery(search, categoryId);
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .OrderBy(b => b.Title)
+            .Skip((safePageNumber - 1) * safePageSize)
+            .Take(safePageSize)
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<Book>(items, safePageNumber, safePageSize, totalCount);
     }
 
     public async Task<Book?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
@@ -66,6 +69,18 @@ public sealed class BookRepository : IBookRepository
                 cancellationToken);
     }
 
+    public async Task<(int TotalBooks, int AvailableCopies)> GetDashboardCountsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var totalBooks = await _dbContext.Books.AsNoTracking().CountAsync(cancellationToken);
+        var availableCopies = await _dbContext.Books
+            .AsNoTracking()
+            .Select(b => (int?)b.AvailableCopies)
+            .SumAsync(cancellationToken) ?? 0;
+
+        return (totalBooks, availableCopies);
+    }
+
     public async Task AddAsync(Book book, CancellationToken cancellationToken = default)
     {
         await _dbContext.Books.AddAsync(book, cancellationToken);
@@ -76,5 +91,31 @@ public sealed class BookRepository : IBookRepository
     {
         _dbContext.Books.Update(book);
         await _dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    private IQueryable<Book> BuildSearchQuery(string? search, Guid? categoryId)
+    {
+        var query = _dbContext.Books.AsNoTracking().AsQueryable();
+
+        if (categoryId.HasValue)
+        {
+            query = query.Where(b => b.CategoryId == categoryId.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim()
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+            var pattern = $"%{term}%";
+
+            query = query.Where(b =>
+                EF.Functions.Like(b.Title, pattern) ||
+                EF.Functions.Like(b.Isbn, pattern) ||
+                _dbContext.Authors.Any(a => a.Id == b.AuthorId && EF.Functions.Like(a.Name, pattern)));
+        }
+
+        return query;
     }
 }

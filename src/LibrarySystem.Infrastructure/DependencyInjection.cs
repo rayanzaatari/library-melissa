@@ -1,6 +1,8 @@
 using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Abstractions.Time;
 using LibrarySystem.Infrastructure.Persistence;
 using LibrarySystem.Infrastructure.Repositories;
+using LibrarySystem.Infrastructure.Time;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<IBookRepository, BookRepository>();
         services.AddScoped<IStockMovementRepository, StockMovementRepository>();
         services.AddScoped<ILoanRepository, LoanRepository>();
+        services.AddSingleton<ITimeProvider, SystemTimeProvider>();
 
         return services;
     }

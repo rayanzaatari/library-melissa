@@ -1,19 +1,45 @@
-using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Abstractions.Time;
 using LibrarySystem.Web.Models;
+using LibrarySystem.Web.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.FileProviders;
+using System.Diagnostics;
 
 namespace LibrarySystem.Web.Controllers;
 
-public class HomeController : Controller
+public sealed class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly IBookRepository _bookRepository;
+    private readonly ILoanRepository _loanRepository;
+    private readonly ITimeProvider _timeProvider;
+
+    public HomeController(
+        IBookRepository bookRepository,
+        ILoanRepository loanRepository,
+        ITimeProvider timeProvider)
     {
-        return View();
+        _bookRepository = bookRepository;
+        _loanRepository = loanRepository;
+        _timeProvider = timeProvider;
     }
 
-    public IActionResult Privacy()
+    public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {
-        return View();
+        var (totalBooks, availableCopies) =
+            await _bookRepository.GetDashboardCountsAsync(cancellationToken);
+
+        var nowUtc = _timeProvider.UtcNow;
+        var (activeLoans, overdueLoans) =
+            await _loanRepository.GetDashboardCountsAsync(nowUtc, cancellationToken);
+
+        var model = new DashboardViewModel(
+            TotalBooks: totalBooks,
+            AvailableCopies: availableCopies,
+            ActiveLoans: activeLoans,
+            OverdueLoans: overdueLoans);
+
+        return View(model);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

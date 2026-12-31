@@ -665,4 +665,22 @@ For local debugging, enable the </value>
 	<data name="UserDeactivated" xml:space="preserve">
     <value>Deactivated '{0}'.</value>
   </data>
+	<data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+	<data name="TotalBooks" xml:space="preserve">
+    <value>Total Books</value>
+  </data>
+	<data name="ActiveLoans" xml:space="preserve">
+    <value>Active Loans</value>
+  </data>
+	<data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+	<data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+	<data name="PageOfFormat" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
 </root>

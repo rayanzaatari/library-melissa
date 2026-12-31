@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Services;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.DTOs.Books;
 using LibrarySystem.Application.Services;
 using LibrarySystem.Domain.Exceptions;
@@ -12,6 +13,9 @@ namespace LibrarySystem.Web.Controllers;
 
 public sealed class BooksController : Controller
 {
+    private const int DefaultPageSize = 10;
+    private const int MaxPageSize = 50;
+
     private readonly IBookService _bookService;
     private readonly IAuthorService _authorService;
     private readonly ICategoryService _categoryService;
@@ -33,16 +37,28 @@ public sealed class BooksController : Controller
     public async Task<IActionResult> Index(
         string? search,
         Guid? categoryId,
-        CancellationToken cancellationToken)
+        int page = 1,
+        int pageSize = DefaultPageSize,
+        CancellationToken cancellationToken = default)
     {
-        var books = await _bookService.SearchAsync(search, categoryId, cancellationToken);
+        var safePage = Math.Max(1, page);
+        var safePageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+        var pagedBooks = await _bookService.SearchPagedAsync(
+            search,
+            categoryId,
+            safePage,
+            safePageSize,
+            cancellationToken);
+
         var categories = await _categoryService.GetAllAsync(cancellationToken);
 
         ViewBag.Search = search;
         ViewBag.CategoryId = categoryId;
+        ViewBag.PageSize = safePageSize;
         ViewBag.Categories = new SelectList(categories, "Id", "Name", categoryId);
 
-        return View(books);
+        return View(pagedBooks);
     }
 
     [HttpGet]

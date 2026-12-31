@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.DTOs.Loans;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Domain.Exceptions;
@@ -111,13 +112,76 @@ public sealed class LoanService
     {
         var now = _timeProvider.GetUtcNow().UtcDateTime;
         var overdueLoans = await _loanRepository.GetOverdueAsync(now, cancellationToken);
+        return await MapOverdueLoansAsync(overdueLoans, now, cancellationToken);
+    }
 
-        var results = new List<OverdueLoanDto>(overdueLoans.Count);
-        foreach (var loan in overdueLoans)
+    public async Task<PagedResult<OverdueLoanDto>> GetOverduePagedAsync(
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var paged = await _loanRepository.GetOverduePagedAsync(now, pageNumber, pageSize, cancellationToken);
+        var items = await MapOverdueLoansAsync(paged.Items, now, cancellationToken);
+
+        return new PagedResult<OverdueLoanDto>(
+            items,
+            paged.PageNumber,
+            paged.PageSize,
+            paged.TotalCount);
+    }
+
+    public async Task<IReadOnlyList<BorrowerLoanDto>> GetMyLoansAsync(
+        string borrowerId,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            return Array.Empty<BorrowerLoanDto>();
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var loans = await _loanRepository.GetByBorrowerAsync(borrowerId, cancellationToken);
+        return await MapBorrowerLoansAsync(loans, now, cancellationToken);
+    }
+
+    public async Task<PagedResult<BorrowerLoanDto>> GetMyLoansPagedAsync(
+        string borrowerId,
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var safePageNumber = Math.Max(1, pageNumber);
+        var safePageSize = Math.Clamp(pageSize, 1, 100);
+
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            return new PagedResult<BorrowerLoanDto>(Array.Empty<BorrowerLoanDto>(), safePageNumber, safePageSize, 0);
+
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var paged = await _loanRepository.GetByBorrowerPagedAsync(
+            borrowerId,
+            safePageNumber,
+            safePageSize,
+            cancellationToken);
+
+        var items = await MapBorrowerLoansAsync(paged.Items, now, cancellationToken);
+
+        return new PagedResult<BorrowerLoanDto>(
+            items,
+            paged.PageNumber,
+            paged.PageSize,
+            paged.TotalCount);
+    }
+
+    private async Task<IReadOnlyList<OverdueLoanDto>> MapOverdueLoansAsync(
+        IReadOnlyList<Loan> loans,
+        DateTime nowUtc,
+        CancellationToken cancellationToken)
+    {
+        var results = new List<OverdueLoanDto>(loans.Count);
+        foreach (var loan in loans)
         {
             var book = await _bookRepository.GetByIdAsync(loan.BookId, cancellationToken);
             var title = book?.Title ?? loan.BookId.ToString();
-            var daysOverdue = Math.Max(1, (int)(now.Date - loan.DueAtUtc.Date).TotalDays);
+            var daysOverdue = Math.Max(1, (int)(nowUtc.Date - loan.DueAtUtc.Date).TotalDays);
             results.Add(new OverdueLoanDto(
                 loan.Id,
                 loan.BookId,
@@ -131,23 +195,18 @@ public sealed class LoanService
         return results;
     }
 
-    public async Task<IReadOnlyList<BorrowerLoanDto>> GetMyLoansAsync(
-        string borrowerId,
-        CancellationToken cancellationToken = default)
+    private async Task<IReadOnlyList<BorrowerLoanDto>> MapBorrowerLoansAsync(
+        IReadOnlyList<Loan> loans,
+        DateTime nowUtc,
+        CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(borrowerId))
-            return Array.Empty<BorrowerLoanDto>();
-
-        var now = _timeProvider.GetUtcNow().UtcDateTime;
-        var loans = await _loanRepository.GetByBorrowerAsync(borrowerId, cancellationToken);
-
         var results = new List<BorrowerLoanDto>(loans.Count);
         foreach (var loan in loans)
         {
             var book = await _bookRepository.GetByIdAsync(loan.BookId, cancellationToken);
             var title = book?.Title ?? loan.BookId.ToString();
             var isReturned = loan.IsReturned;
-            var isOverdue = !isReturned && loan.DueAtUtc < now;
+            var isOverdue = !isReturned && loan.DueAtUtc < nowUtc;
 
             results.Add(new BorrowerLoanDto(
                 loan.Id,

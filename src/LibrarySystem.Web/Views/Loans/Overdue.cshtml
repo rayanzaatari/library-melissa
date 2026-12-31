@@ -1,11 +1,13 @@
-﻿@using LibrarySystem.Application.DTOs.Loans
+﻿@using LibrarySystem.Application.Common
+@using LibrarySystem.Application.DTOs.Loans
 @using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
 @inject IStringLocalizer<SharedResource> Localizer
-@model IReadOnlyList<OverdueLoanDto>
+@model PagedResult<OverdueLoanDto>
 
 @{
     ViewData["Title"] = Localizer["OverdueLoans"];
+    var pageSize = ViewBag.PageSize is int size ? size : 10;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -23,7 +25,7 @@
     <div class="alert alert-danger" role="alert">@errorMessage</div>
 }
 
-@if (Model.Count == 0)
+@if (Model.Items.Count == 0)
 {
     <div class="alert alert-info" role="alert">@Localizer["NoOverdueLoans."]</div>
 }
@@ -42,7 +44,7 @@ else
                 </tr>
             </thead>
             <tbody>
-                @foreach (var loan in Model)
+                @foreach (var loan in Model.Items)
                 {
                     <tr>
                         <td>@loan.BookTitle</td>
@@ -64,4 +66,27 @@ else
             </tbody>
         </table>
     </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Overdue loans pagination">
+            <span class="text-muted small">
+                @Localizer["PageOfFormat", Model.PageNumber, Model.TotalPages]
+            </span>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary @(Model.HasPreviousPage ? "" : "disabled")"
+                   asp-action="Overdue"
+                   asp-route-page="@(Model.PageNumber - 1)"
+                   asp-route-pageSize="@pageSize">
+                    @Localizer["Previous"]
+                </a>
+                <a class="btn btn-outline-primary @(Model.HasNextPage ? "" : "disabled")"
+                   asp-action="Overdue"
+                   asp-route-page="@(Model.PageNumber + 1)"
+                   asp-route-pageSize="@pageSize">
+                    @Localizer["Next"]
+                </a>
+            </div>
+        </nav>
+    }
 }

@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
@@ -17,6 +16,8 @@ namespace LibrarySystem.Web.Controllers;
 public class LoansController : Controller
 {
     private const string BorrowerRole = "Borrower";
+    private const int DefaultPageSize = 10;
+    private const int MaxPageSize = 50;
 
     private readonly LoanService _loanService;
     private readonly IBookService _bookService;
@@ -91,10 +92,17 @@ public class LoansController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Overdue(CancellationToken cancellationToken)
+    public async Task<IActionResult> Overdue(
+        int page = 1,
+        int pageSize = DefaultPageSize,
+        CancellationToken cancellationToken = default)
     {
-        var loans = await _loanService.GetOverdueAsync(cancellationToken);
-        return View(loans);
+        var safePage = Math.Max(1, page);
+        var safePageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+        var pagedLoans = await _loanService.GetOverduePagedAsync(safePage, safePageSize, cancellationToken);
+        ViewBag.PageSize = safePageSize;
+        return View(pagedLoans);
     }
 
     [HttpPost]
@@ -149,13 +157,20 @@ public class LoansController : Controller
 
     [Authorize(Roles = "Admin,Librarian,Borrower")]
     [HttpGet]
-    public async Task<IActionResult> MyLoans(CancellationToken cancellationToken)
+    public async Task<IActionResult> MyLoans(
+        int page = 1,
+        int pageSize = DefaultPageSize,
+        CancellationToken cancellationToken = default)
     {
         var userId = _userManager.GetUserId(User);
         if (string.IsNullOrWhiteSpace(userId))
             return Challenge();
 
-        var loans = await _loanService.GetMyLoansAsync(userId, cancellationToken);
-        return View(loans);
+        var safePage = Math.Max(1, page);
+        var safePageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+        var pagedLoans = await _loanService.GetMyLoansPagedAsync(userId, safePage, safePageSize, cancellationToken);
+        ViewBag.PageSize = safePageSize;
+        return View(pagedLoans);
     }
 }
