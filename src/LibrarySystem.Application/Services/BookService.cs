@@ -15,14 +15,13 @@ public sealed class BookService : IBookService
     public BookService(
         IBookRepository bookRepository,
         IAuthorRepository authorRepository,
-        ICategoryRepository categoryRepository, 
+        ICategoryRepository categoryRepository,
         IStockMovementRepository stockMovementRepository)
     {
         _bookRepository = bookRepository;
         _authorRepository = authorRepository;
         _categoryRepository = categoryRepository;
         _stockMovementRepository = stockMovementRepository;
-
     }
 
     public async Task<IReadOnlyList<BookListItemDto>> SearchAsync(
@@ -83,14 +82,30 @@ public sealed class BookService : IBookService
         if (await _bookRepository.ExistsByIsbnAsync(normalizedIsbn, cancellationToken: cancellationToken))
             throw new DomainException($"A book with ISBN '{normalizedIsbn}' already exists.", DomainErrorCodes.DomainError);
 
-        var author = await _authorRepository.GetByIdAsync(dto.AuthorId, cancellationToken)
-            ?? throw new KeyNotFoundException($"Author '{dto.AuthorId}' was not found.");
+        if (dto.AuthorId is not Guid authorId)
+            throw new DomainException("AuthorRequired", DomainErrorCodes.DomainError);
 
-        var category = await _categoryRepository.GetByIdAsync(dto.CategoryId, cancellationToken)
-            ?? throw new KeyNotFoundException($"Category '{dto.CategoryId}' was not found.");
+        if (dto.CategoryId is not Guid categoryId)
+            throw new DomainException("CategoryRequired", DomainErrorCodes.DomainError);
+
+        var author = await _authorRepository.GetByIdAsync(authorId, cancellationToken)
+            ?? throw new KeyNotFoundException($"Author '{authorId}' was not found.");
+
+        var category = await _categoryRepository.GetByIdAsync(categoryId, cancellationToken)
+            ?? throw new KeyNotFoundException($"Category '{categoryId}' was not found.");
 
         var book = new Book(dto.Title, normalizedIsbn, author.Id, category.Id, dto.InitialCopies);
         await _bookRepository.AddAsync(book, cancellationToken);
+
+        if (dto.InitialCopies > 0)
+        {
+            var movement = new StockMovement(
+                book.Id,
+                StockMovementType.Added,
+                dto.InitialCopies,
+                "Initial stock on book creation");
+            await _stockMovementRepository.AddAsync(movement, cancellationToken);
+        }
 
         return book.Id;
     }
@@ -113,7 +128,7 @@ public sealed class BookService : IBookService
     public async Task AdjustStockAsync(AdjustStockDto dto, CancellationToken cancellationToken = default)
     {
         var book = await _bookRepository.GetByIdAsync(dto.BookId, cancellationToken)
-            ?? throw new KeyNotFoundException("Book not found.");
+            ?? throw new KeyNotFoundException("BookNotFound");
 
         var isAdd = string.Equals(dto.ActionType, "Add", StringComparison.OrdinalIgnoreCase);
         StockMovementType movementType;

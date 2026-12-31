@@ -2,9 +2,11 @@
 using LibrarySystem.Application.DTOs.Books;
 using LibrarySystem.Application.Services;
 using LibrarySystem.Domain.Exceptions;
+using LibrarySystem.Web.Resources;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
@@ -13,15 +15,18 @@ public sealed class BooksController : Controller
     private readonly IBookService _bookService;
     private readonly IAuthorService _authorService;
     private readonly ICategoryService _categoryService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public BooksController(
         IBookService bookService,
         IAuthorService authorService,
-        ICategoryService categoryService)
+        ICategoryService categoryService,
+        IStringLocalizer<SharedResource> localizer)
     {
         _bookService = bookService;
         _authorService = authorService;
         _categoryService = categoryService;
+        _localizer = localizer;
     }
 
     [HttpGet]
@@ -56,7 +61,14 @@ public sealed class BooksController : Controller
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
     {
         await PopulateLookupsAsync(cancellationToken);
-        return View(new CreateBookDto(string.Empty, string.Empty, Guid.Empty, Guid.Empty, 1));
+        return View(new CreateBookDto
+        {
+            Title = string.Empty,
+            Isbn = string.Empty,
+            AuthorId = null,
+            CategoryId = null,
+            InitialCopies = 1
+        });
     }
 
     [HttpPost]
@@ -73,18 +85,18 @@ public sealed class BooksController : Controller
         try
         {
             var id = await _bookService.CreateAsync(model, cancellationToken);
-            TempData["StatusMessage"] = "Book created successfully.";
+            TempData["StatusMessage"] = _localizer["BookCreated"].Value;
             return RedirectToAction(nameof(Details), new { id });
         }
         catch (DomainException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, LocalizeError(ex.Message));
             await PopulateLookupsAsync(cancellationToken);
             return View(model);
         }
         catch (KeyNotFoundException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, LocalizeError(ex.Message));
             await PopulateLookupsAsync(cancellationToken);
             return View(model);
         }
@@ -119,12 +131,12 @@ public sealed class BooksController : Controller
         try
         {
             await _bookService.UpdateAsync(model, cancellationToken);
-            TempData["StatusMessage"] = "Book updated successfully.";
+            TempData["StatusMessage"] = _localizer["BookUpdated"].Value;
             return RedirectToAction(nameof(Details), new { id = model.Id });
         }
         catch (DomainException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, LocalizeError(ex.Message));
             await PopulateEditMetadataAsync(model.Id, cancellationToken);
             return View(model);
         }
@@ -138,32 +150,32 @@ public sealed class BooksController : Controller
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> AdjustStock(
-    AdjustStockDto model,
-    CancellationToken cancellationToken)
+        AdjustStockDto model,
+        CancellationToken cancellationToken)
     {
         if (model.BookId == Guid.Empty)
             return BadRequest();
 
         if (model.Quantity <= 0)
         {
-            TempData["ErrorMessage"] = "Quantity must be greater than zero.";
+            TempData["ErrorMessage"] = _localizer["StockQuantityPositive"].Value;
             return RedirectToAction(nameof(Details), new { id = model.BookId });
         }
 
         if (string.IsNullOrWhiteSpace(model.Reason))
         {
-            TempData["ErrorMessage"] = "A reason is required for stock adjustments.";
+            TempData["ErrorMessage"] = _localizer["StockReasonRequired"].Value;
             return RedirectToAction(nameof(Details), new { id = model.BookId });
         }
 
         try
         {
             await _bookService.AdjustStockAsync(model, cancellationToken);
-            TempData["StatusMessage"] = "Stock updated and movement recorded.";
+            TempData["StatusMessage"] = _localizer["StockUpdated"].Value;
         }
         catch (DomainException ex)
         {
-            TempData["ErrorMessage"] = ex.Message;
+            TempData["ErrorMessage"] = LocalizeError(ex.Message);
         }
         catch (KeyNotFoundException)
         {
@@ -172,6 +184,13 @@ public sealed class BooksController : Controller
 
         return RedirectToAction(nameof(Details), new { id = model.BookId });
     }
+
+    private string LocalizeError(string key)
+    {
+        var localized = _localizer[key];
+        return localized.ResourceNotFound ? key : localized.Value;
+    }
+
     private async Task PopulateLookupsAsync(CancellationToken cancellationToken)
     {
         var authors = await _authorService.GetAllAsync(cancellationToken);

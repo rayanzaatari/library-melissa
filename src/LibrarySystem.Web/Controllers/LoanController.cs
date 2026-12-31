@@ -1,4 +1,5 @@
-﻿using LibrarySystem.Application.DTOs.Loans;
+﻿using LibrarySystem.Application.Abstractions.Services;
+using LibrarySystem.Application.DTOs.Loans;
 using LibrarySystem.Application.Services;
 using LibrarySystem.Domain.Exceptions;
 using LibrarySystem.Infrastructure.Identity;
@@ -12,9 +13,11 @@ using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
-[Authorize(Roles = "Admin,Librarian,Borrower")] //who can authorize loans
+[Authorize(Roles = "Admin,Librarian")]
 public class LoansController : Controller
 {
+    private const string BorrowerRole = "Borrower";
+
     private readonly LoanService _loanService;
     private readonly IBookService _bookService;
     private readonly UserManager<ApplicationUser> _userManager;
@@ -36,21 +39,34 @@ public class LoansController : Controller
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
     {
         await PopulateDropdownsAsync(cancellationToken);
-        return View(new IssueLoanDto(Guid.Empty, string.Empty, 14));
+        return View(new IssueLoanDto
+        {
+            BookId = null,
+            BorrowerId = null,
+            LoanDays = 14
+        });
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(IssueLoanDto model, CancellationToken cancellationToken)
     {
-        if (model.BookId == Guid.Empty)
+        if (model.BookId is null || model.BookId == Guid.Empty)
             ModelState.AddModelError(nameof(model.BookId), _localizer["BookRequired"].Value);
 
-        if (string.IsNullOrWhiteSpace(model.BorrowerId))
+        if (model.BorrowerId is null || model.BorrowerId == Guid.Empty)
             ModelState.AddModelError(nameof(model.BorrowerId), _localizer["BorrowerRequired"].Value);
 
         if (!ModelState.IsValid)
         {
+            await PopulateDropdownsAsync(cancellationToken);
+            return View(model);
+        }
+
+        var borrower = await _userManager.FindByIdAsync(model.BorrowerId!.Value.ToString());
+        if (borrower is null || !borrower.IsActive || !await _userManager.IsInRoleAsync(borrower, BorrowerRole))
+        {
+            ModelState.AddModelError(nameof(model.BorrowerId), _localizer["InvalidUserOrRole"].Value);
             await PopulateDropdownsAsync(cancellationToken);
             return View(model);
         }
@@ -113,15 +129,17 @@ public class LoansController : Controller
 
     private async Task PopulateDropdownsAsync(CancellationToken cancellationToken)
     {
-        var borrowers = await _userManager.Users
+        var borrowersInRole = await _userManager.GetUsersInRoleAsync(BorrowerRole);
+        var borrowers = borrowersInRole
             .Where(u => u.IsActive)
             .OrderBy(u => u.FullName)
+            .ThenBy(u => u.Email)
             .Select(u => new
             {
                 u.Id,
                 Label = string.IsNullOrWhiteSpace(u.FullName) ? u.Email! : $"{u.FullName} ({u.Email})"
             })
-            .ToListAsync(cancellationToken);
+            .ToList();
 
         var books = await _bookService.SearchAsync(null, null, cancellationToken);
 
@@ -129,7 +147,7 @@ public class LoansController : Controller
         ViewBag.Books = new SelectList(books, "Id", "Title");
     }
 
-    [Authorize]
+    [Authorize(Roles = "Admin,Librarian,Borrower")]
     [HttpGet]
     public async Task<IActionResult> MyLoans(CancellationToken cancellationToken)
     {

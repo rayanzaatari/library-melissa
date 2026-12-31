@@ -40,4 +40,4 @@ Date: December 28, 2026
 ## Findings & Fixes During Audit
 - **Missing write guards on `BooksController`**: Added `[Authorize(Roles = "Admin,Librarian")]` to `Create`, `Edit`, and `AdjustStock` while keeping `Index` and `Details` public.
 - **Borrower blocked from `/Loans/MyLoans`**: Updated `MyLoans` in `LoanController.cs` to allow `Borrower` in addition to `Admin` and `Librarian`, preserving server-side scoping to the signed-in user's own loans.
-- **Empty catalogue on initial run**: Seeding a book enabled verification of `/Books/Details/{id}` (`200`) across roles[cite: 10].
+- **Empty catalogue on initial run**: Seeding a book enabled verification of `/Books/Details/{id}` (`200`) across roles.
