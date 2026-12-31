@@ -1,3 +1,4 @@
+@using System.Text.Json
 @using LibrarySystem.Web.ViewModels
 @using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
@@ -6,6 +7,8 @@
 
 @{
     ViewData["Title"] = Localizer["CreateLibrarian"];
+    var fieldRequiredJs = JsonSerializer.Serialize(Localizer["FieldRequired"].Value);
+    var emailInvalidJs = JsonSerializer.Serialize(Localizer["EmailInvalid"].Value);
 }
 
 <h1 class="h3 mb-3">@Localizer["CreateLibrarian"]</h1>
@@ -15,27 +18,41 @@
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
     <div class="col-12">
-        <label asp-for="FullName" class="form-label"></label>
-        <input asp-for="FullName" class="form-control" required />
+        <label asp-for="FullName" class="form-label">@Localizer["FullName"]</label>
+        <input asp-for="FullName"
+               class="form-control"
+               required
+               oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
         <span asp-validation-for="FullName" class="text-danger"></span>
     </div>
 
     <div class="col-12">
-        <label asp-for="Email" class="form-label"></label>
-        <input asp-for="Email" type="email" class="form-control" required />
+        <label asp-for="Email" class="form-label">@Localizer["Email"]</label>
+        <input asp-for="Email"
+               type="email"
+               class="form-control"
+               required
+               oninvalid="@($"this.setCustomValidity(this.validity.typeMismatch ? {emailInvalidJs} : {fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
 
     <div class="col-12">
-        <label asp-for="Password" class="form-label"></label>
-        <input asp-for="Password" type="password" class="form-control" required />
+        <label asp-for="Password" class="form-label">@Localizer["Password"]</label>
+        <input asp-for="Password"
+               type="password"
+               class="form-control"
+               required
+               oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
         <div class="form-text">@Localizer["PasswordLength"]</div>
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
 
     <div class="col-12 d-flex gap-2">
         <button type="submit" class="btn btn-primary">@Localizer["CreateLibrarian"]</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Cancel"]</a>
     </div>
 </form>
 

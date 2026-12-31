@@ -3,6 +3,8 @@ using LibrarySystem.Application.DTOs.Loans;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Domain.Exceptions;
 
+namespace LibrarySystem.Application.Services;
+
 public sealed class LoanService
 {
     private const int MaxActiveLoans = 3;
@@ -10,39 +12,61 @@ public sealed class LoanService
     private readonly IBookRepository _bookRepository;
     private readonly ILoanRepository _loanRepository;
     private readonly TimeProvider _timeProvider;
+    private readonly IStockMovementRepository? _stockMovementRepository;
 
     public LoanService(
         IBookRepository bookRepository,
         ILoanRepository loanRepository,
-        TimeProvider timeProvider)
+        TimeProvider timeProvider,
+        IStockMovementRepository? stockMovementRepository = null)
     {
         _bookRepository = bookRepository;
         _loanRepository = loanRepository;
         _timeProvider = timeProvider;
+        _stockMovementRepository = stockMovementRepository;
     }
 
     public async Task<LoanDto> IssueAsync(IssueLoanDto dto, CancellationToken cancellationToken = default)
     {
-        var book = await _bookRepository.GetByIdAsync(dto.BookId, cancellationToken)
-            ?? throw new KeyNotFoundException("Book not found.");
+        if (dto.BookId is not Guid bookId)
+            throw new DomainException("BookRequired", DomainErrorCodes.DomainError);
+
+        if (dto.BorrowerId is not Guid borrowerId)
+            throw new DomainException("BorrowerRequired", DomainErrorCodes.DomainError);
+
+        var book = await _bookRepository.GetByIdAsync(bookId, cancellationToken)
+            ?? throw new KeyNotFoundException("BookNotFound");
 
         if (book.AvailableCopies <= 0)
             throw new DomainException("LoanNoCopies", DomainErrorCodes.LoanNoCopies);
 
-        var activeCount = await _loanRepository.CountActiveByBorrowerAsync(dto.BorrowerId, cancellationToken);
+        var borrowerKey = borrowerId.ToString();
+        var activeCount = await _loanRepository.CountActiveByBorrowerAsync(borrowerKey, cancellationToken);
         if (activeCount >= MaxActiveLoans)
             throw new DomainException("LoanMaxActiveReached", DomainErrorCodes.DomainError);
 
-        var alreadyBorrowed = await _loanRepository.HasActiveLoanForBookAsync(dto.BorrowerId, dto.BookId, cancellationToken);
+        var alreadyBorrowed = await _loanRepository.HasActiveLoanForBookAsync(borrowerKey, bookId, cancellationToken);
         if (alreadyBorrowed)
             throw new DomainException("LoanDuplicateBook", DomainErrorCodes.DomainError);
 
         book.Checkout();
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
-        var loan = new Loan(book.Id, dto.BorrowerId, now, now.AddDays(dto.LoanDays));
+        var loan = new Loan(book.Id, borrowerKey, now, now.AddDays(dto.LoanDays));
 
         await _loanRepository.AddAsync(loan, cancellationToken);
+
+        if (_stockMovementRepository is not null)
+        {
+            var movement = new StockMovement(
+                book.Id,
+                StockMovementType.Lost,
+                1,
+                $"Loan issued ({loan.Id}) to borrower {borrowerKey}",
+                borrowerKey);
+            await _stockMovementRepository.AddAsync(movement, cancellationToken);
+        }
+
         await _bookRepository.UpdateAsync(book, cancellationToken);
 
         return new LoanDto(
@@ -57,17 +81,29 @@ public sealed class LoanService
     public async Task ReturnAsync(Guid loanId, CancellationToken cancellationToken = default)
     {
         var loan = await _loanRepository.GetByIdAsync(loanId, cancellationToken)
-            ?? throw new KeyNotFoundException("Loan not found.");
+            ?? throw new KeyNotFoundException("LoanNotFound");
 
         var now = _timeProvider.GetUtcNow().UtcDateTime;
-        loan.MarkReturned(now); // throws LoanAlreadyReturned if already returned
+        loan.MarkReturned(now);
 
         var book = await _bookRepository.GetByIdAsync(loan.BookId, cancellationToken)
-            ?? throw new KeyNotFoundException("Book not found.");
+            ?? throw new KeyNotFoundException("BookNotFound");
 
         book.ReturnCopy();
 
         await _loanRepository.UpdateAsync(loan, cancellationToken);
+
+        if (_stockMovementRepository is not null)
+        {
+            var movement = new StockMovement(
+                book.Id,
+                StockMovementType.Added,
+                1,
+                $"Loan returned ({loan.Id})",
+                loan.BorrowerId);
+            await _stockMovementRepository.AddAsync(movement, cancellationToken);
+        }
+
         await _bookRepository.UpdateAsync(book, cancellationToken);
     }
 
@@ -96,8 +132,8 @@ public sealed class LoanService
     }
 
     public async Task<IReadOnlyList<BorrowerLoanDto>> GetMyLoansAsync(
-    string borrowerId,
-    CancellationToken cancellationToken = default)
+        string borrowerId,
+        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(borrowerId))
             return Array.Empty<BorrowerLoanDto>();

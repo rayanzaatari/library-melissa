@@ -1,3 +1,4 @@
+@using System.Text.Json
 @using LibrarySystem.Application.DTOs.Loans
 @using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
@@ -8,13 +9,15 @@
     ViewData["Title"] = Localizer["IssueLoan"];
     var borrowers = ViewBag.Borrowers as SelectList ?? Enumerable.Empty<SelectListItem>();
     var books = ViewBag.Books as SelectList ?? Enumerable.Empty<SelectListItem>();
+    var fieldRequiredJs = JsonSerializer.Serialize(Localizer["FieldRequired"].Value);
+    var loanDaysRangeJs = JsonSerializer.Serialize(Localizer["LoanDaysRange"].Value);
 }
 
 <h1 class="h3 mb-3">@Localizer["IssueLoan"]</h1>
 
 @if (TempData["StatusMessage"] is string statusMessage)
 {
-    <div class="alert alert-success" role="alert">@statusMessage</div>
+    <div class="alert alert-success" role="alert">@Localizer[statusMessage]</div>
 }
 
 <form asp-action="Create" method="post" class="row g-3" style="max-width: 600px;">
@@ -23,7 +26,12 @@
 
     <div class="col-12">
         <label asp-for="BorrowerId" class="form-label">@Localizer["Borrower"]</label>
-        <select asp-for="BorrowerId" asp-items="borrowers" class="form-select">
+        <select asp-for="BorrowerId"
+                asp-items="borrowers"
+                class="form-select"
+                required
+                oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                onchange="this.setCustomValidity('')">
             <option value="">@Localizer["SelectBorrower"]</option>
         </select>
         <span asp-validation-for="BorrowerId" class="text-danger"></span>
@@ -31,7 +39,12 @@
 
     <div class="col-12">
         <label asp-for="BookId" class="form-label">@Localizer["Book"]</label>
-        <select asp-for="BookId" asp-items="books" class="form-select">
+        <select asp-for="BookId"
+                asp-items="books"
+                class="form-select"
+                required
+                oninvalid="@($"this.setCustomValidity({fieldRequiredJs})")"
+                onchange="this.setCustomValidity('')">
             <option value="">@Localizer["SelectBook"]</option>
         </select>
         <span asp-validation-for="BookId" class="text-danger"></span>
@@ -39,7 +52,14 @@
 
     <div class="col-md-4">
         <label asp-for="LoanDays" class="form-label">@Localizer["LoanDays"]</label>
-        <input asp-for="LoanDays" type="number" class="form-control" min="1" max="90" />
+        <input asp-for="LoanDays"
+               type="number"
+               class="form-control"
+               min="1"
+               max="90"
+               required
+               oninvalid="@($"this.setCustomValidity((this.validity.rangeUnderflow || this.validity.rangeOverflow) ? {loanDaysRangeJs} : {fieldRequiredJs})")"
+               oninput="this.setCustomValidity('')" />
         <span asp-validation-for="LoanDays" class="text-danger"></span>
     </div>
 

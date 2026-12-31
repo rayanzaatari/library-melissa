@@ -20,7 +20,31 @@ public sealed class BookRepository : IBookRepository
         Guid? categoryId,
         CancellationToken cancellationToken = default)
     {
+<<<<<<< HEAD
         var query = await BuildSearchQueryAsync(search, categoryId, cancellationToken);
+=======
+        var query = _dbContext.Books.AsNoTracking().AsQueryable();
+
+        if (categoryId.HasValue)
+        {
+            query = query.Where(b => b.CategoryId == categoryId.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim()
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+            var pattern = $"%{term}%";
+
+            query = query.Where(b =>
+                EF.Functions.Like(b.Title, pattern) ||
+                EF.Functions.Like(b.Isbn, pattern) ||
+                _dbContext.Authors.Any(a => a.Id == b.AuthorId && EF.Functions.Like(a.Name, pattern)));
+        }
+
+>>>>>>> develop
         return await query
             .OrderBy(b => b.Title)
             .ToListAsync(cancellationToken);

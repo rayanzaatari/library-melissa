@@ -30,14 +30,22 @@ public class LoanServiceTests
     public async Task IssueAsync_Succeeds_And_Sets_DueDate_From_TimeProvider()
     {
         var (service, books, loans, clock) = CreateSut();
+        var borrowerId = Guid.NewGuid();
+        var borrowerKey = borrowerId.ToString();
         var book = CreateBook("DDD", "9780321125217", totalCopies: 2, availableCopies: 2);
         books.Seed(book);
 
-        var dto = await service.IssueAsync(new IssueLoanDto(book.Id, "user-1", 14));
+        var dto = await service.IssueAsync(new IssueLoanDto
+        {
+            BookId = book.Id,
+            BorrowerId = borrowerId,
+            LoanDays = 14
+        });
 
         Assert.Equal(1, book.AvailableCopies);
         Assert.Single(loans.Loans);
         Assert.Equal(clock.GetUtcNow().UtcDateTime.AddDays(14), dto.DueAtUtc);
+        Assert.Equal(borrowerKey, loans.Loans[0].BorrowerId);
     }
 
     [Fact]
@@ -45,19 +53,26 @@ public class LoanServiceTests
     {
         var (service, books, loans, clock) = CreateSut();
         var now = clock.GetUtcNow().UtcDateTime;
+        var borrowerId = Guid.NewGuid();
+        var borrowerKey = borrowerId.ToString();
 
         for (var i = 0; i < 3; i++)
         {
             var b = CreateBook($"Book {i}", $"isbn-{i}", totalCopies: 1, availableCopies: 0);
             books.Seed(b);
-            loans.Loans.Add(new Loan(b.Id, "user-1", now.AddDays(-5), now.AddDays(9)));
+            loans.Loans.Add(new Loan(b.Id, borrowerKey, now.AddDays(-5), now.AddDays(9)));
         }
 
         var target = CreateBook("Book 4", "isbn-4", totalCopies: 1, availableCopies: 1);
         books.Seed(target);
 
         var ex = await Assert.ThrowsAsync<DomainException>(() =>
-            service.IssueAsync(new IssueLoanDto(target.Id, "user-1", 14)));
+            service.IssueAsync(new IssueLoanDto
+            {
+                BookId = target.Id,
+                BorrowerId = borrowerId,
+                LoanDays = 14
+            }));
 
         Assert.Equal("LoanMaxActiveReached", ex.Message);
     }
@@ -67,12 +82,19 @@ public class LoanServiceTests
     {
         var (service, books, loans, clock) = CreateSut();
         var now = clock.GetUtcNow().UtcDateTime;
+        var borrowerId = Guid.NewGuid();
+        var borrowerKey = borrowerId.ToString();
         var book = CreateBook("CLR via C#", "9780735667457", totalCopies: 2, availableCopies: 1);
         books.Seed(book);
-        loans.Loans.Add(new Loan(book.Id, "user-1", now.AddDays(-2), now.AddDays(12)));
+        loans.Loans.Add(new Loan(book.Id, borrowerKey, now.AddDays(-2), now.AddDays(12)));
 
         var ex = await Assert.ThrowsAsync<DomainException>(() =>
-            service.IssueAsync(new IssueLoanDto(book.Id, "user-1", 14)));
+            service.IssueAsync(new IssueLoanDto
+            {
+                BookId = book.Id,
+                BorrowerId = borrowerId,
+                LoanDays = 14
+            }));
 
         Assert.Equal("LoanDuplicateBook", ex.Message);
     }

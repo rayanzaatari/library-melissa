@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace LibrarySystem.Web.ViewModels;
+namespace LibrarySystem.Web.ViewsModels;
 
 public sealed record UserListItemViewModel(
     string Id,

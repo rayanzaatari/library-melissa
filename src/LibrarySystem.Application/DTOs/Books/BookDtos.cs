@@ -22,13 +22,6 @@ public sealed record BookDetailsDto(
     int TotalCopies,
     int AvailableCopies);
 
-public sealed record CreateBookDto(
-    string Title,
-    string Isbn,
-    Guid AuthorId,
-    Guid CategoryId,
-    int InitialCopies);
-
 public sealed record UpdateBookDto(
     Guid Id,
     string Title,
