@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Domain.Exceptions;
 using LibrarySystem.Infrastructure.Persistence;
@@ -42,17 +43,41 @@ public sealed class LoanRepository : ILoanRepository
 
             throw new DomainException("LoanConcurrencyConflict", DomainErrorCodes.LoanNoCopies);
         }
-
     }
 
     public Task<Loan?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
-    _dbContext.Loans.FirstOrDefaultAsync(l => l.Id == id, cancellationToken);
+        _dbContext.Loans.FirstOrDefaultAsync(l => l.Id == id, cancellationToken);
 
     public async Task<IReadOnlyList<Loan>> GetOverdueAsync(DateTime asOfUtc, CancellationToken cancellationToken = default) =>
         await _dbContext.Loans
+            .AsNoTracking()
             .Where(l => l.ReturnedAtUtc == null && l.DueAtUtc < asOfUtc)
             .OrderBy(l => l.DueAtUtc)
             .ToListAsync(cancellationToken);
+
+    public async Task<PagedResult<Loan>> GetOverduePagedAsync(
+        DateTime asOfUtc,
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var safePageNumber = Math.Max(1, pageNumber);
+        var safePageSize = Math.Clamp(pageSize, 1, 100);
+
+        var query = _dbContext.Loans
+            .AsNoTracking()
+            .Where(l => l.ReturnedAtUtc == null && l.DueAtUtc < asOfUtc);
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .OrderBy(l => l.DueAtUtc)
+            .Skip((safePageNumber - 1) * safePageSize)
+            .Take(safePageSize)
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<Loan>(items, safePageNumber, safePageSize, totalCount);
+    }
 
     public async Task UpdateAsync(Loan loan, CancellationToken cancellationToken = default)
     {
@@ -61,8 +86,48 @@ public sealed class LoanRepository : ILoanRepository
     }
 
     public async Task<IReadOnlyList<Loan>> GetByBorrowerAsync(string borrowerId, CancellationToken cancellationToken = default) =>
-    await _dbContext.Loans
-        .Where(l => l.BorrowerId == borrowerId)
-        .OrderByDescending(l => l.BorrowedAtUtc)
-        .ToListAsync(cancellationToken);
+        await _dbContext.Loans
+            .AsNoTracking()
+            .Where(l => l.BorrowerId == borrowerId)
+            .OrderByDescending(l => l.BorrowedAtUtc)
+            .ToListAsync(cancellationToken);
+
+    public async Task<PagedResult<Loan>> GetByBorrowerPagedAsync(
+        string borrowerId,
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var safePageNumber = Math.Max(1, pageNumber);
+        var safePageSize = Math.Clamp(pageSize, 1, 100);
+
+        var query = _dbContext.Loans
+            .AsNoTracking()
+            .Where(l => l.BorrowerId == borrowerId);
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .OrderByDescending(l => l.BorrowedAtUtc)
+            .Skip((safePageNumber - 1) * safePageSize)
+            .Take(safePageSize)
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<Loan>(items, safePageNumber, safePageSize, totalCount);
+    }
+
+    public async Task<(int ActiveLoans, int OverdueLoans)> GetDashboardCountsAsync(
+        DateTime asOfUtc,
+        CancellationToken cancellationToken = default)
+    {
+        var activeLoans = await _dbContext.Loans
+            .AsNoTracking()
+            .CountAsync(l => l.ReturnedAtUtc == null, cancellationToken);
+
+        var overdueLoans = await _dbContext.Loans
+            .AsNoTracking()
+            .CountAsync(l => l.ReturnedAtUtc == null && l.DueAtUtc < asOfUtc, cancellationToken);
+
+        return (activeLoans, overdueLoans);
+    }
 }
