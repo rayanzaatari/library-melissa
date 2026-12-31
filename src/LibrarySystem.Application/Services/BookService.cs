@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.DTOs.Books;
 using LibrarySystem.Domain.Entities;
 using LibrarySystem.Domain.Exceptions;
@@ -30,23 +31,30 @@ public sealed class BookService : IBookService
         CancellationToken cancellationToken = default)
     {
         var books = await _bookRepository.SearchAsync(search, categoryId, cancellationToken);
-        var authors = (await _authorRepository.GetAllAsync(cancellationToken))
-            .ToDictionary(a => a.Id, a => a.Name);
-        var categories = (await _categoryRepository.GetAllAsync(cancellationToken))
-            .ToDictionary(c => c.Id, c => c.Name);
+        return await MapBookListItemsAsync(books, cancellationToken);
+    }
 
-        return books
-            .Select(b => new BookListItemDto(
-                b.Id,
-                b.Title,
-                b.Isbn,
-                b.AuthorId,
-                authors.GetValueOrDefault(b.AuthorId, string.Empty),
-                b.CategoryId,
-                categories.GetValueOrDefault(b.CategoryId, string.Empty),
-                b.TotalCopies,
-                b.AvailableCopies))
-            .ToList();
+    public async Task<PagedResult<BookListItemDto>> SearchPagedAsync(
+        string? search,
+        Guid? categoryId,
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var pagedBooks = await _bookRepository.SearchPagedAsync(
+            search,
+            categoryId,
+            pageNumber,
+            pageSize,
+            cancellationToken);
+
+        var items = await MapBookListItemsAsync(pagedBooks.Items, cancellationToken);
+
+        return new PagedResult<BookListItemDto>(
+            items,
+            pagedBooks.PageNumber,
+            pagedBooks.PageSize,
+            pagedBooks.TotalCount);
     }
 
     public async Task<BookDetailsDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
@@ -160,6 +168,32 @@ public sealed class BookService : IBookService
         var movements = await _stockMovementRepository.GetByBookIdAsync(bookId, cancellationToken);
         return movements
             .Select(m => new StockMovementDto(m.Id, m.BookId, m.QuantityDelta, m.Reason, m.CreatedAtUtc))
+            .ToList();
+    }
+
+    private async Task<IReadOnlyList<BookListItemDto>> MapBookListItemsAsync(
+        IReadOnlyList<Book> books,
+        CancellationToken cancellationToken)
+    {
+        if (books.Count == 0)
+            return [];
+
+        var authors = (await _authorRepository.GetAllAsync(cancellationToken))
+            .ToDictionary(a => a.Id, a => a.Name);
+        var categories = (await _categoryRepository.GetAllAsync(cancellationToken))
+            .ToDictionary(c => c.Id, c => c.Name);
+
+        return books
+            .Select(b => new BookListItemDto(
+                b.Id,
+                b.Title,
+                b.Isbn,
+                b.AuthorId,
+                authors.GetValueOrDefault(b.AuthorId, string.Empty),
+                b.CategoryId,
+                categories.GetValueOrDefault(b.CategoryId, string.Empty),
+                b.TotalCopies,
+                b.AvailableCopies))
             .ToList();
     }
 }

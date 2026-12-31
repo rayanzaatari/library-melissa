@@ -1,13 +1,15 @@
+@using LibrarySystem.Application.Common
 @using LibrarySystem.Application.DTOs.Loans
 @using Microsoft.Extensions.Localization
 @using LibrarySystem.Web.Resources
 @inject IStringLocalizer<SharedResource> Localizer
-@model IReadOnlyList<BorrowerLoanDto>
+@model PagedResult<BorrowerLoanDto>
 
 @{
     ViewData["Title"] = Localizer["My Loans"];
-    var activeLoans = Model.Where(l => !l.IsReturned).ToList();
-    var pastLoans = Model.Where(l => l.IsReturned).ToList();
+    var pageSize = ViewBag.PageSize is int size ? size : 10;
+    var activeLoans = Model.Items.Where(l => !l.IsReturned).ToList();
+    var pastLoans = Model.Items.Where(l => l.IsReturned).ToList();
 }
 
 <h1 class="h3 mb-3">@Localizer["My Loans"]</h1>
@@ -79,4 +81,27 @@ else
             }
         </tbody>
     </table>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="My loans pagination">
+        <span class="text-muted small">
+            @Localizer["PageOfFormat", Model.PageNumber, Model.TotalPages]
+        </span>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-primary @(Model.HasPreviousPage ? "" : "disabled")"
+               asp-action="MyLoans"
+               asp-route-page="@(Model.PageNumber - 1)"
+               asp-route-pageSize="@pageSize">
+                @Localizer["Previous"]
+            </a>
+            <a class="btn btn-outline-primary @(Model.HasNextPage ? "" : "disabled")"
+               asp-action="MyLoans"
+               asp-route-page="@(Model.PageNumber + 1)"
+               asp-route-pageSize="@pageSize">
+                @Localizer["Next"]
+            </a>
+        </div>
+    </nav>
 }

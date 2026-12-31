@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Tests.Fakes;
@@ -14,15 +15,22 @@ public sealed class FakeBookRepository : IBookRepository
         Guid? categoryId,
         CancellationToken cancellationToken = default)
     {
-        var query = _books.Values.AsEnumerable();
+        var query = FilterBooks(search, categoryId).OrderBy(b => b.Title).ToList();
+        return Task.FromResult<IReadOnlyList<Book>>(query);
+    }
 
-        if (!string.IsNullOrWhiteSpace(search))
-            query = query.Where(b => b.Title.Contains(search, StringComparison.OrdinalIgnoreCase));
-
-        if (categoryId.HasValue)
-            query = query.Where(b => b.CategoryId == categoryId.Value);
-
-        return Task.FromResult<IReadOnlyList<Book>>(query.ToList());
+    public Task<PagedResult<Book>> SearchPagedAsync(
+        string? search,
+        Guid? categoryId,
+        int pageNumber,
+        int pageSize,
+        CancellationToken cancellationToken = default)
+    {
+        var safePage = Math.Max(1, pageNumber);
+        var safeSize = Math.Clamp(pageSize, 1, 100);
+        var filtered = FilterBooks(search, categoryId).OrderBy(b => b.Title).ToList();
+        var items = filtered.Skip((safePage - 1) * safeSize).Take(safeSize).ToList();
+        return Task.FromResult(new PagedResult<Book>(items, safePage, safeSize, filtered.Count));
     }
 
     public Task<Book?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
@@ -35,6 +43,9 @@ public sealed class FakeBookRepository : IBookRepository
         Task.FromResult(_books.Values.Any(b =>
             b.Isbn == isbn && (!excludeBookId.HasValue || b.Id != excludeBookId.Value)));
 
+    public Task<(int TotalBooks, int AvailableCopies)> GetDashboardCountsAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult((_books.Count, _books.Values.Sum(b => b.AvailableCopies)));
+
     public Task AddAsync(Book book, CancellationToken cancellationToken = default)
     {
         _books[book.Id] = book;
@@ -45,5 +56,18 @@ public sealed class FakeBookRepository : IBookRepository
     {
         _books[book.Id] = book;
         return Task.CompletedTask;
+    }
+
+    private IEnumerable<Book> FilterBooks(string? search, Guid? categoryId)
+    {
+        var query = _books.Values.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+            query = query.Where(b => b.Title.Contains(search, StringComparison.OrdinalIgnoreCase));
+
+        if (categoryId.HasValue)
+            query = query.Where(b => b.CategoryId == categoryId.Value);
+
+        return query;
     }
 }

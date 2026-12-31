@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions.Repositories;
+using LibrarySystem.Application.Common;
 using LibrarySystem.Application.DTOs.Books;
 using LibrarySystem.Application.Services;
 using LibrarySystem.Domain.Entities;
@@ -174,7 +175,24 @@ public sealed class BookServiceTests
             Task.FromResult(_items.Values.Any(b => b.Isbn == isbn && b.Id != excludeBookId));
 
         public Task<IReadOnlyList<Book>> SearchAsync(string? search, Guid? categoryId, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<Book>>(_items.Values.ToList());
+            Task.FromResult<IReadOnlyList<Book>>(FilterBooks(search, categoryId).ToList());
+
+        public Task<PagedResult<Book>> SearchPagedAsync(
+            string? search,
+            Guid? categoryId,
+            int pageNumber,
+            int pageSize,
+            CancellationToken cancellationToken = default)
+        {
+            var safePage = Math.Max(1, pageNumber);
+            var safeSize = Math.Clamp(pageSize, 1, 100);
+            var filtered = FilterBooks(search, categoryId).OrderBy(b => b.Title).ToList();
+            var items = filtered.Skip((safePage - 1) * safeSize).Take(safeSize).ToList();
+            return Task.FromResult(new PagedResult<Book>(items, safePage, safeSize, filtered.Count));
+        }
+
+        public Task<(int TotalBooks, int AvailableCopies)> GetDashboardCountsAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult((_items.Count, _items.Values.Sum(b => b.AvailableCopies)));
 
         public Task AddAsync(Book book, CancellationToken cancellationToken = default)
         {
@@ -186,6 +204,25 @@ public sealed class BookServiceTests
         {
             _items[book.Id] = book;
             return Task.CompletedTask;
+        }
+
+        private IEnumerable<Book> FilterBooks(string? search, Guid? categoryId)
+        {
+            var query = _items.Values.AsEnumerable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(b =>
+                    b.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                    b.Isbn.Contains(search, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(b => b.CategoryId == categoryId.Value);
+            }
+
+            return query;
         }
     }
 

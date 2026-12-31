@@ -20,31 +20,7 @@ public sealed class BookRepository : IBookRepository
         Guid? categoryId,
         CancellationToken cancellationToken = default)
     {
-<<<<<<< HEAD
-        var query = await BuildSearchQueryAsync(search, categoryId, cancellationToken);
-=======
-        var query = _dbContext.Books.AsNoTracking().AsQueryable();
-
-        if (categoryId.HasValue)
-        {
-            query = query.Where(b => b.CategoryId == categoryId.Value);
-        }
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim()
-                .Replace("[", "[[]")
-                .Replace("%", "[%]")
-                .Replace("_", "[_]");
-            var pattern = $"%{term}%";
-
-            query = query.Where(b =>
-                EF.Functions.Like(b.Title, pattern) ||
-                EF.Functions.Like(b.Isbn, pattern) ||
-                _dbContext.Authors.Any(a => a.Id == b.AuthorId && EF.Functions.Like(a.Name, pattern)));
-        }
-
->>>>>>> develop
+        var query = BuildSearchQuery(search, categoryId);
         return await query
             .OrderBy(b => b.Title)
             .ToListAsync(cancellationToken);
@@ -60,7 +36,7 @@ public sealed class BookRepository : IBookRepository
         var safePageNumber = Math.Max(1, pageNumber);
         var safePageSize = Math.Clamp(pageSize, 1, 100);
 
-        var query = await BuildSearchQueryAsync(search, categoryId, cancellationToken);
+        var query = BuildSearchQuery(search, categoryId);
         var totalCount = await query.CountAsync(cancellationToken);
 
         var items = await query
@@ -117,10 +93,7 @@ public sealed class BookRepository : IBookRepository
         await _dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    private async Task<IQueryable<Book>> BuildSearchQueryAsync(
-        string? search,
-        Guid? categoryId,
-        CancellationToken cancellationToken)
+    private IQueryable<Book> BuildSearchQuery(string? search, Guid? categoryId)
     {
         var query = _dbContext.Books.AsNoTracking().AsQueryable();
 
@@ -131,17 +104,16 @@ public sealed class BookRepository : IBookRepository
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var term = search.Trim().ToLower();
-            var matchingAuthorIds = await _dbContext.Authors
-                .AsNoTracking()
-                .Where(a => a.Name.ToLower().Contains(term))
-                .Select(a => a.Id)
-                .ToListAsync(cancellationToken);
+            var term = search.Trim()
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("_", "[_]");
+            var pattern = $"%{term}%";
 
             query = query.Where(b =>
-                b.Title.ToLower().Contains(term) ||
-                b.Isbn.ToLower().Contains(term) ||
-                matchingAuthorIds.Contains(b.AuthorId));
+                EF.Functions.Like(b.Title, pattern) ||
+                EF.Functions.Like(b.Isbn, pattern) ||
+                _dbContext.Authors.Any(a => a.Id == b.AuthorId && EF.Functions.Like(a.Name, pattern)));
         }
 
         return query;
